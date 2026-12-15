@@ -1,0 +1,25 @@
+/* Global styles, imported in cascade order: later files override earlier ones. */
+@import './styles/00-base.css';
+@import './styles/01-cursor.css';
+@import './styles/02-nav.css';
+@import './styles/03-film.css';
+@import './styles/04-welcome.css';
+@import './styles/05-marquee.css';
+@import './styles/06-services-track.css';
+@import './styles/07-pricing.css';
+@import './styles/08-advantages.css';
+@import './styles/09-partners.css';
+@import './styles/10-recent-work.css';
+@import './styles/11-contact.css';
+@import './styles/12-footer.css';
+@import './styles/13-menus.css';
+@import './styles/14-loader.css';
+@import './styles/15-film-video.css';
+@import './styles/16-reels.css';
+@import './styles/17-service-pages.css';
+@import './styles/18-footer-v2.css';
+@import './styles/19-theme-toggle.css';
+@import './styles/20-light-theme.css';
+@import './styles/21-header-responsive.css';
+@import './styles/22-split-headings.css';
+@import './styles/23-layout-helpers.css';

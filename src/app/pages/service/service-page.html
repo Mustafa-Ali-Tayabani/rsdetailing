@@ -1,0 +1,69 @@
+@let s = service();
+<header class="phero" id="top">
+  <div class="bg"><app-media [media]="s.heroMedia" [eager]="true" /></div>
+  <div class="in">
+    <div class="crumb">
+      <a routerLink="/">Home</a> / <a routerLink="/" fragment="service">Our services</a> / <b>{{ s.name }}</b>
+    </div>
+    <h1 #headline>
+      @for (word of headlineWords(); track $index) {
+        <span class="wd">@for (ch of word; track $index) {<span class="ch">{{ ch }}</span>}</span>{{ ' ' }}
+      }
+    </h1>
+    <p>{{ s.intro }}</p>
+    <div class="act">
+      <a class="btn red" [routerLink]="[]" fragment="contact" data-cursor="Book"><span>Make an appointment</span></a>
+      <a class="btn line" routerLink="/" fragment="prix"><span>See packages</span></a>
+    </div>
+  </div>
+  @if (s.priceTag; as price) {
+    <div class="price-tag"><small>{{ price.label }}</small><b>{{ price.value }}</b></div>
+  }
+</header>
+
+<section class="band" id="what">
+  <div class="wrap">
+    <div class="kicker"><i></i>RS Detailing</div>
+    <h2 class="rv">{{ s.stepsTitle }}</h2>
+    <div class="steps">
+      @for (step of s.steps; track step.title) {
+        <div class="st">
+          <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            @for (d of step.icon; track $index) {
+              <path [attr.d]="d" />
+            }
+          </svg>
+          @if (step.optional) {
+            <span class="opt">Optional</span>
+          }
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band band-flush" id="benefits">
+  <div class="wrap split">
+    <div class="pic"><app-media [media]="s.benefitsMedia" [parallax]="true" /></div>
+    <div>
+      <div class="kicker"><i></i>Benefits</div>
+      <h2 class="rv">Benefits</h2>
+      <div class="bens rv-group">
+        @for (b of s.benefits; track b.title) {
+          <div class="rv"><b>{{ b.title }}</b><p>{{ b.text }}</p></div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+@let n = next();
+<a class="nextsvc" [routerLink]="['/', n.slug]" data-cursor="Next">
+  <img [src]="n.image" alt="" loading="lazy" />
+  <small>Next service</small>
+  <b>{{ n.name }}</b>
+</a>
+
+<app-contact-section [title]="s.bookTitle" [preselect]="s.formOption" />

@@ -1,0 +1,25 @@
+<div class="map rv" [class.active]="active()" (mouseleave)="active.set(false)">
+  <iframe [src]="embedUrl" title="Map: RS Detailing, {{ contact.street }}, {{ contact.city }}"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+  @if (!active()) {
+    <button class="map-shield" type="button" data-cursor="Explore" (click)="active.set(true)">
+      <span>Click to explore the map</span>
+    </button>
+  }
+
+  <div class="map-card">
+    <div class="map-pin" aria-hidden="true"><i></i><i></i></div>
+    <small>The workshop</small>
+    <h3>RS Detailing</h3>
+    <p>{{ contact.street }}<br />{{ contact.city }}</p>
+    @if (state(); as s) {
+      <p class="map-status" [class.open]="s.open"><i></i>{{ s.text }}</p>
+    }
+    <p class="map-hours">{{ contact.hoursShort }}</p>
+    <div class="map-act">
+      <a class="btn red" [href]="contact.directionsUrl" target="_blank" rel="noopener" data-cursor="Go"><span>Get directions</span></a>
+      <a class="btn line" [href]="contact.phoneHref"><span>Call</span></a>
+    </div>
+  </div>
+</div>

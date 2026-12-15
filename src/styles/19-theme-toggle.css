@@ -1,0 +1,38 @@
+.themebtn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex: none;
+}
+.themebtn svg {
+  width: 18px;
+  height: 18px;
+}
+.themebtn .sun {
+  display: none;
+}
+[data-theme='light'] .themebtn .sun {
+  display: block;
+}
+[data-theme='light'] .themebtn .moon {
+  display: none;
+}
+.copy .themebtn {
+  color: var(--ink);
+  border-color: var(--line);
+  background: transparent;
+  width: auto;
+  padding: 0 14px;
+  height: 36px;
+  gap: 8px;
+  grid-auto-flow: column;
+  font:
+    500 13px Archivo,
+    sans-serif;
+}

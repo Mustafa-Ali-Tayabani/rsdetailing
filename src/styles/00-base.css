@@ -1,0 +1,143 @@
+/* VOICE: a car launch film that keeps going: every section moves with the scroll, but every line is RS's real offer.
+   IDEA: the visitor drives through the RS atelier: arrival, wash, correction, ceramic, road, then the workshop itself.
+   PICTURE: scroll-scrubbed footage, then parallax stills from the same shoot behind each section; a rolling-wheel cursor.
+   COLOUR and TYPE: black studio, white light, RS Swiss red; Archivo expanded italic (echoes the RS logo) + Archivo.
+   LAYOUT: pinned film, word-reveal intro, pinned horizontal services, parallax packages, sticky advantages, partners, Instagram rail, contact, giant footer. */
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --ink: #f4f4f4;
+  --mute: #a3a3a3;
+  --line: #262626;
+  --panel: #111;
+  --red: #d4111e;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.6 Archivo,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+.disp {
+  font-family: Archivo, sans-serif;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0;
+}
+h2 {
+  font-size: clamp(34px, 5.2vw, 76px);
+  text-transform: uppercase;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.band {
+  padding: clamp(80px, 11vw, 170px) max(5vw, 16px);
+  position: relative;
+}
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+.kicker {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  color: #ddd;
+  margin-bottom: 22px;
+}
+.kicker i {
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: var(--red);
+}
+.lede {
+  color: var(--mute);
+  max-width: 60ch;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 2px;
+  font:
+    700 15px Archivo,
+    sans-serif;
+  font-stretch: 110%;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transform: skewX(-10deg);
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.btn > span {
+  transform: skewX(10deg);
+}
+.btn.red {
+  background: var(--red);
+  color: #fff;
+}
+.btn.red:hover {
+  background: #ef1a28;
+}
+.btn.line {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.25);
+}
+.btn.line:hover {
+  border-color: #fff;
+}
+svg.logo {
+  display: block;
+}
+.par {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.par img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 130%;
+  top: -15%;
+  object-fit: cover;
+  will-change: transform;
+}

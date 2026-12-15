@@ -1,0 +1,105 @@
+.partners {
+  padding-block: clamp(50px, 6vw, 90px);
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+}
+.partners-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  /* Lines up with the content column of the other sections. */
+  width: calc(100% - 2 * max(5vw, 16px));
+  margin-bottom: 28px;
+}
+.partners-head .kicker {
+  margin: 0;
+}
+.partners-head p {
+  margin: 0;
+  color: var(--mute);
+}
+
+/* Endless marquee: three copies of the list, slid by exactly one copy per loop. */
+.partners .marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.partners .row {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: partners-slide 32s linear infinite;
+}
+.partners .marquee:hover .row {
+  animation-play-state: paused;
+}
+@keyframes partners-slide {
+  to {
+    transform: translateX(calc(-100% / 3 - 6px));
+  }
+}
+
+/* Logos were drawn for dark backgrounds, so tiles stay dark in both themes. */
+.partners .logo-tile {
+  flex: none;
+  width: 220px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  padding: 18px 26px;
+  background: #0d0d0d;
+  border: 1px solid #1f1f1f;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.partners .logo-tile img {
+  max-width: 100%;
+  max-height: 64px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.15);
+  opacity: 0.75;
+  transition:
+    filter 0.4s,
+    opacity 0.4s,
+    transform 0.4s;
+}
+/* Single-colour artwork drawn in dark grey: recolour it white. */
+.partners .logo-tile img.mono {
+  filter: brightness(0) invert(1);
+}
+.partners .logo-tile:hover {
+  border-color: var(--red);
+  background: #141414;
+}
+.partners .logo-tile:hover img {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.06);
+}
+.partners .logo-tile:hover img.mono {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 600px) {
+  .partners .logo-tile {
+    width: 160px;
+    height: 88px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partners .row {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  .partners .logo-tile[aria-hidden='true'] {
+    display: none;
+  }
+}

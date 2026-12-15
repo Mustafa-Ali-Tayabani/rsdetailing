@@ -1,0 +1,54 @@
+<footer>
+  <div class="fcta">
+    <b>Ready when <em>you</em> are.</b>
+    <div class="fcta-act">
+      <a class="btn red" routerLink="/contact" data-cursor="Book"><span>Make an appointment</span></a>
+      <a class="btn line" [href]="contact.phoneHref"><span>{{ contact.phone }}</span></a>
+    </div>
+  </div>
+
+  <div class="fgrid">
+    <div class="fl">
+      <app-logo label="RS Detailing" />
+      <p>Car and motorcycle detailing, polishing and ceramic protection in Carouge, Geneva. Since 2021.</p>
+      <div class="soc">
+        <a [href]="social.instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+        </a>
+        <a [href]="social.tiktok" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.2 1.9 3.8 4 4v3c-1.5 0-2.9-.5-4-1.2V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z" /></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <b>Services</b>
+      @for (s of services; track s.slug) {
+        <a [routerLink]="['/', s.slug]">{{ s.name }}</a>
+      }
+    </div>
+    <div>
+      <b>Explore</b>
+      <a routerLink="/" fragment="atelier">The workshop</a>
+      <a routerLink="/" fragment="prix">List of prices</a>
+      <a routerLink="/" fragment="avantages">Advantages</a>
+      <a routerLink="/" fragment="work">Recent work</a>
+      <a routerLink="/contact">Contact</a>
+    </div>
+    <div><b>Opening hours</b>Monday to Friday<br />9:00 to 17:00<br /><br />Saturday and Sunday<br />closed</div>
+    <div>
+      <b>Workshop</b>
+      <a [href]="contact.mapsUrl">{{ contact.street }}<br />{{ contact.city }}</a>
+      <a [href]="contact.phoneHref">{{ contact.phone }}</a>
+      <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+    </div>
+  </div>
+
+  <div class="copy">
+    <span>© {{ year }} RS Detailing, Carouge</span>
+    <span class="copy-end">
+      <a [href]="languages.en">English</a>
+      <a [href]="languages.fr">Français</a>
+      <app-theme-toggle />
+    </span>
+  </div>
+</footer>

@@ -1,0 +1,58 @@
+/* Component host elements wrap whole sections, so they must be blocks. */
+app-header,
+app-footer,
+app-film-hero,
+app-welcome,
+app-services-track,
+app-pricing,
+app-advantages,
+app-partners,
+app-recent-work,
+app-contact-section,
+app-location-map,
+app-home-page,
+app-service-page,
+app-contact-page,
+app-not-found-page {
+  display: block;
+}
+
+/* Replacements for what used to be inline styles. */
+.band-flush {
+  padding-top: 0;
+}
+.phero-short {
+  height: 78vh;
+  min-height: 520px;
+}
+.welcome-title {
+  margin-bottom: 26px;
+  position: relative;
+  z-index: 2;
+}
+.welcome-lede {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+}
+.work-act {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.fcta-act {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.copy-end {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

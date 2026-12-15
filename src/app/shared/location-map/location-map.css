@@ -1,0 +1,206 @@
+.map {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  min-height: 460px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: #0b0b0b;
+}
+
+/* Google's tiles are light; invert them into the site's dark studio look. */
+iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.4) contrast(0.95);
+  transition: filter 0.5s;
+}
+:host-context([data-theme='light']) iframe {
+  filter: grayscale(0.6) contrast(1.05);
+}
+.map.active iframe {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.8);
+}
+:host-context([data-theme='light']) .map.active iframe {
+  filter: none;
+}
+
+/* Vignette that ties the map into the page; it fades once the map is in use. */
+.map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(270deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 38%, transparent 60%),
+    radial-gradient(120% 90% at 30% 50%, transparent 55%, rgba(0, 0, 0, 0.6));
+  transition: opacity 0.5s;
+}
+/* Daylight: a soft paper-coloured fade instead of a black one. */
+:host-context([data-theme='light']) .map::after {
+  background: linear-gradient(270deg, rgba(244, 243, 241, 0.9) 0%, rgba(244, 243, 241, 0.4) 34%, transparent 58%);
+}
+.map.active::after {
+  opacity: 0.35;
+}
+
+.map-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 18px;
+}
+.map-shield span {
+  font: 600 13px Archivo, sans-serif;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.map-shield:hover span,
+.map-shield:focus-visible span {
+  opacity: 1;
+  transform: none;
+}
+
+.map-card {
+  position: absolute;
+  z-index: 2;
+  right: clamp(16px, 4vw, 48px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(360px, calc(100% - 32px));
+  padding: 28px 28px 26px;
+  background: rgba(8, 8, 8, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 3px solid var(--red);
+  color: #fff;
+}
+.map-card small {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 700;
+}
+.map-card h3 {
+  margin: 6px 0 10px;
+  font-size: clamp(26px, 3vw, 34px);
+  font-style: italic;
+  text-transform: uppercase;
+}
+.map-card p {
+  margin: 0 0 10px;
+  color: #bbb;
+  line-height: 1.5;
+}
+.map-card .map-hours {
+  font-size: 14px;
+  color: #888;
+}
+.map-card .map-act {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.map-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #ff6b73 !important;
+}
+.map-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.map-status.open {
+  color: #3ddc84 !important;
+}
+.map-status.open i {
+  box-shadow: 0 0 0 0 currentColor;
+  animation: live 1.8s infinite;
+}
+
+/* Radar pulse in the card's corner, echoing the map pin. */
+.map-pin {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  width: 14px;
+  height: 14px;
+}
+.map-pin i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+.map-pin i + i {
+  background: transparent;
+  border: 2px solid var(--red);
+  animation: ping 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes ping {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(4); opacity: 0; }
+}
+@keyframes live {
+  70% { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (max-width: 700px) {
+  .map {
+    aspect-ratio: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  iframe {
+    position: relative;
+    height: 300px;
+  }
+  .map::after {
+    display: none;
+  }
+  .map-shield {
+    height: 300px;
+    bottom: auto;
+  }
+  .map-card {
+    position: relative;
+    right: 0;
+    top: 0;
+    transform: none;
+    width: 100%;
+    border-right: 0;
+    border-top: 3px solid var(--red);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-pin i + i,
+  .map-status.open i {
+    animation: none;
+  }
+}

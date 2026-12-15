@@ -1,0 +1,83 @@
+.railhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.works {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-top: 38px;
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+  cursor: grab;
+}
+.works article {
+  flex: 0 0 min(320px, 78vw);
+  scroll-snap-align: start;
+  padding: 28px;
+  aspect-ratio: 4/5;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1a1a1a, #060606);
+  border: 1px solid var(--line);
+  transition:
+    transform 0.4s,
+    border-color 0.3s;
+}
+.works article:hover {
+  border-color: var(--red);
+  transform: translateY(-6px);
+}
+.works article::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 40%,
+    transparent 44%,
+    transparent 64%,
+    rgba(212, 17, 30, 0.14) 72%,
+    transparent 76%
+  );
+  transition: transform 0.8s;
+}
+.works article:hover::before {
+  transform: translateX(30%);
+}
+.works .job {
+  font-size: 14px;
+  color: var(--red);
+  font-weight: 600;
+}
+.works h3 {
+  font-size: 22px;
+  margin: 8px 0 10px;
+  text-transform: uppercase;
+}
+.works p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--mute);
+}
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+.arrows button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}

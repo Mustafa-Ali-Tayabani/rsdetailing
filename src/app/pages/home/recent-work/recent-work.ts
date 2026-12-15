@@ -1,0 +1,86 @@
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
+import { gsap } from 'gsap';
+import { INSTAGRAM_POSTS, REELS } from '../../../core/data/home.data';
+import { SOCIAL } from '../../../core/data/site.data';
+import { MotionService } from '../../../core/services/motion.service';
+import { AutoplayVideo } from '../../../shared/autoplay-video.directive';
+
+/** Video reels from the workshop plus the latest Instagram posts. */
+@Component({
+  selector: 'app-recent-work',
+  imports: [AutoplayVideo],
+  template: `
+    <section class="band" id="work">
+      <div class="wrap">
+        <div class="railhead">
+          <div>
+            <div class="kicker"><i></i>{{ social.instagramHandle }}</div>
+            <h2>Recently on the bench</h2>
+            <p class="lede">Straight from the workshop in Carouge. More every week on Instagram.</p>
+          </div>
+          <div class="arrows">
+            <button type="button" aria-label="Previous" (click)="step(-1)">‹</button>
+            <button type="button" aria-label="Next" (click)="step(1)">›</button>
+          </div>
+        </div>
+
+        <div class="reels" #rail tabindex="0" aria-label="Recent work videos"
+             (keydown.arrowright)="step(1)" (keydown.arrowleft)="step(-1)">
+          @for (r of reels; track r.slug) {
+            <article class="reel">
+              <video #v [appAutoplay]="'/v/' + r.slug + '.mp4'" [poster]="'/v/' + r.slug + '.webp'" [attr.aria-label]="r.car + ', ' + r.work"></video>
+              <button class="snd" type="button" aria-label="Toggle sound" (click)="toggleSound(v, $event)">Sound</button>
+              <div class="cap"><span>{{ r.work }}</span><b>{{ r.car }}</b></div>
+            </article>
+          }
+        </div>
+
+        <div class="iggrid">
+          @for (p of posts; track p.url) {
+            <a class="igp" [href]="p.url" data-cursor="View">
+              <img [src]="p.image" [alt]="p.caption" loading="lazy" /><span>{{ p.caption }}</span>
+            </a>
+          }
+        </div>
+
+        <div class="work-act">
+          <a class="btn red" [href]="social.instagram"><span>Follow on Instagram</span></a>
+          <a class="btn line" [href]="social.tiktok"><span>TikTok {{ social.tiktokHandle }}</span></a>
+        </div>
+      </div>
+    </section>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class RecentWork {
+  protected readonly reels = REELS;
+  protected readonly posts = INSTAGRAM_POSTS;
+  protected readonly social = SOCIAL;
+  private readonly rail = viewChild.required<ElementRef<HTMLElement>>('rail');
+
+  constructor() {
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const motion = inject(MotionService);
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      if (motion.reduce) return;
+      const ctx = motion.context(host, () => {
+        gsap.from('.reel', { x: 140, opacity: 0, stagger: 0.09, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.reels', start: 'top 85%' } });
+        gsap.from('.igp', { y: 60, opacity: 0, stagger: 0.05, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.iggrid', start: 'top 88%' } });
+      });
+      destroyRef.onDestroy(() => ctx?.revert());
+    });
+  }
+
+  protected step(dir: number): void {
+    const rail = this.rail().nativeElement;
+    const card = rail.firstElementChild as HTMLElement | null;
+    rail.scrollBy({ left: dir * ((card?.offsetWidth ?? 300) + 16), behavior: 'smooth' });
+  }
+
+  protected toggleSound(video: HTMLVideoElement, e: Event): void {
+    video.muted = !video.muted;
+    (e.currentTarget as HTMLElement).textContent = video.muted ? 'Sound' : 'Mute';
+    if (!video.muted) video.play().catch(() => {});
+  }
+}

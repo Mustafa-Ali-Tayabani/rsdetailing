@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RS Detailing · Car detailing workshop in Carouge, Geneva</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Car detailing, polishing and ceramic protection in Carouge, Geneva. Packages from CHF 250.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+  <!-- Before first paint: apply the saved theme, and skip the intro for anyone who has already seen it this session. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try { var t = localStorage.getItem('rs-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+      var seen = false;
+      try { seen = sessionStorage.getItem('rs-intro-seen') === '1'; } catch (e) {}
+      root.classList.add(seen ? 'intro-seen' : 'loading');
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

@@ -1,0 +1,80 @@
+.welcome {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+}
+.welcome .imgbox {
+  position: absolute;
+  right: 0;
+  top: 10%;
+  width: 46%;
+  height: 80%;
+  overflow: hidden;
+  clip-path: inset(0 0 0 100%);
+}
+.welcome .imgbox img {
+  width: 100%;
+  height: 130%;
+  object-fit: cover;
+  position: absolute;
+  top: -15%;
+}
+.welcome .statement {
+  font-family: Archivo, sans-serif;
+  font-stretch: 115%;
+  font-weight: 600;
+  font-size: clamp(26px, 3.3vw, 48px);
+  line-height: 1.15;
+  max-width: 22ch;
+  position: relative;
+  z-index: 2;
+}
+.welcome .statement .w {
+  opacity: 0.14;
+  transition: none;
+}
+.feats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: clamp(60px, 8vw, 120px);
+  position: relative;
+  z-index: 2;
+}
+.feats div {
+  background: rgba(0, 0, 0, 0.85);
+  padding: 28px;
+  backdrop-filter: blur(6px);
+}
+.feats svg {
+  width: 30px;
+  height: 30px;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+.feats b {
+  display: block;
+}
+.feats span {
+  color: var(--mute);
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .welcome .imgbox {
+    position: relative;
+    width: 100%;
+    height: 56vw;
+    top: 0;
+    margin-top: 40px;
+  }
+  .feats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 440px) {
+  .feats {
+    grid-template-columns: 1fr;
+  }
+}

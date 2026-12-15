@@ -1,0 +1,226 @@
+.film {
+  height: 900vh;
+  position: relative;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+.vig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 38%, rgba(0, 0, 0, 0) 60%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.6), transparent 30%);
+}
+.chap {
+  position: absolute;
+  left: max(4vw, 16px);
+  bottom: clamp(32px, 9vh, 110px);
+  max-height: calc(100% - 110px);
+  width: min(560px, calc(100% - 2 * max(4vw, 16px)));
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.18s,
+    transform 0.3s;
+  pointer-events: none;
+}
+.chap.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 0.5s 0.2s,
+    transform 0.6s 0.2s;
+}
+.chap .step {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  color: #ddd;
+  margin-bottom: 18px;
+}
+.chap .step b {
+  color: var(--red);
+  font-weight: 700;
+}
+.chap .step i {
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+.chap h1,
+.chap h2 {
+  font-size: clamp(32px, min(5.4vw, 8.4vh), 80px);
+  text-transform: uppercase;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
+}
+.chap p {
+  margin: 20px 0 0;
+  max-width: 46ch;
+  color: #d6d6d6;
+}
+.chap .act {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.meter {
+  margin-top: 22px;
+  max-width: 360px;
+  font-size: 14px;
+}
+.meter .row {
+  display: flex;
+  justify-content: space-between;
+  color: #ddd;
+}
+.meter .bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  margin-top: 8px;
+}
+.meter .bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--red);
+}
+.rail {
+  position: absolute;
+  right: max(3vw, 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.rail button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 40px;
+  background: none;
+  border: 0;
+  color: #fff;
+  opacity: 0.45;
+  font:
+    500 14px Archivo,
+    sans-serif;
+  cursor: pointer;
+  padding: 0;
+}
+.rail button i {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #fff;
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+.rail button.on {
+  opacity: 1;
+}
+.rail button.on i {
+  width: 40px;
+  background: var(--red);
+}
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: #bbb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.4s;
+}
+.hint i {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(#fff, transparent);
+  animation: drip 1.6s infinite;
+}
+@keyframes drip {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  z-index: 5;
+  transition: opacity 0.8s;
+}
+.loader.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+.loader div {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  font-size: 14px;
+  color: #999;
+}
+.loader svg {
+  width: 180px;
+  height: 86px;
+}
+.loader .lb {
+  width: 180px;
+  height: 2px;
+  background: #222;
+}
+.loader .lb i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  transition: width 0.2s;
+}
+@media (max-width: 900px) {
+  .rail {
+    display: none;
+  }
+  .vig {
+    background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.35) 50%,
+      rgba(0, 0, 0, 0) 75%
+    );
+  }
+}

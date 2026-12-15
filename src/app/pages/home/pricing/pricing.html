@@ -1,0 +1,67 @@
+<section class="band prices" id="prix">
+  <div class="par"><img src="/img/plate.webp" alt="" loading="lazy" /></div>
+  <div class="wrap">
+    <div class="kicker"><i></i>List of prices</div>
+    <h2 class="rv">Our packages</h2>
+    <p class="lede rv">Pick your vehicle and how far you want to go. The price and what is included update as you choose. Prices in Swiss francs.</p>
+
+    <div class="cfg-step"><span class="sn">1</span>Your vehicle</div>
+    <div class="vehs" role="radiogroup" aria-label="Vehicle category" (keydown)="onArrow($event, 'category')">
+      @for (c of categories; track c.label; let k = $index) {
+        <button type="button" class="veh" role="radio" [attr.aria-checked]="k === category()"
+                [attr.tabindex]="k === category() ? 0 : -1" (click)="category.set(k)">
+          <svg viewBox="0 0 92 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path [attr.d]="c.silhouette" />
+            <circle [attr.cx]="c.wheels[0]" cy="31" r="6" fill="#000" />
+            <circle [attr.cx]="c.wheels[1]" cy="31" r="6" fill="#000" />
+          </svg>
+          <span>{{ c.label }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="cfg-step"><span class="sn">2</span>Your package</div>
+    <div class="lvls" role="radiogroup" aria-label="Package" (keydown)="onArrow($event, 'level')">
+      @for (p of packages; track p.name; let k = $index) {
+        <button type="button" class="lvl" role="radio" [attr.aria-checked]="k === level()"
+                [attr.tabindex]="k === level() ? 0 : -1" (click)="level.set(k)" (pointermove)="glow($event)">
+          <span class="pick">Selected</span>
+          <div class="lv">
+            @for (j of [0, 1, 2]; track j) {
+              <i [class.f]="j <= k"></i>
+            }
+          </div>
+          <h3>{{ p.name }}</h3>
+          <div class="sub">{{ p.subtitle }}</div>
+          <div class="pr"><small>CHF</small><span class="num" [appCountUp]="p.prices[category()]"></span></div>
+        </button>
+      }
+    </div>
+
+    <div class="cfg">
+      <app-before-after />
+      <div class="sum">
+        <div class="sum-top"><span>{{ selected().name }}</span><small>{{ categories[category()].label }}</small></div>
+        <div class="sum-price"><small>CHF</small><span [appCountUp]="price()"></span></div>
+        <div class="meters">
+          @for (m of selected().meters; track m.label) {
+            <div class="mt">
+              <span>{{ m.label }}</span><b>{{ m.value }}</b>
+              <div class="tr"><i [style.width.%]="m.fill * 100"></i></div>
+            </div>
+          }
+        </div>
+        <ul class="incl">
+          <!-- Keyed by package so the list re-animates when the package changes. -->
+          @for (item of includes(); track item.key) {
+            <li [class]="item.all ? 'all' : 'nw'" [style.animation-delay.s]="item.delay">{{ item.text }}</li>
+          }
+        </ul>
+        <a class="btn red" [routerLink]="[]" fragment="contact" data-cursor="Book" (click)="book()">
+          <span>Book {{ selected().name }}</span>
+        </a>
+        <p class="note">*Minimum durability of the ceramic coating. Ask the workshop for conditions.</p>
+      </div>
+    </div>
+  </div>
+</section>

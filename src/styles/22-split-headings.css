@@ -1,0 +1,12 @@
+.contact h2,
+.split h2,
+.adv h2,
+.railhead h2 {
+  font-size: clamp(30px, 3.6vw, 56px);
+  overflow-wrap: break-word;
+}
+.contact > *,
+.split > *,
+.adv > * {
+  min-width: 0;
+}

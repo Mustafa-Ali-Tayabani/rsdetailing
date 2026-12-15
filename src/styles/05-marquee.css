@@ -1,0 +1,30 @@
+.marq {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding: 26px 0;
+  background: #050505;
+}
+.marq .row {
+  display: flex;
+  gap: 0;
+  white-space: nowrap;
+  will-change: transform;
+}
+.marq span {
+  flex: none;
+  font-family: Archivo, sans-serif;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(40px, 7vw, 110px);
+  text-transform: uppercase;
+  padding-right: 0.6em;
+  line-height: 1;
+}
+.marq span:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #555;
+}
+.marq span b {
+  color: var(--red);
+}

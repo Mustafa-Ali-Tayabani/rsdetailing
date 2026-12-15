@@ -1,0 +1,217 @@
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f3f1;
+  --ink: #111;
+  --mute: #5c5c5c;
+  --line: #dcdad6;
+  --panel: #fff;
+}
+[data-theme='light'] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+[data-theme='light'] .film,
+[data-theme='light'] .phero {
+  color: #f4f4f4;
+  --ink: #f4f4f4;
+  --mute: #bbb;
+}
+[data-theme='light'] nav.top.solid {
+  background: rgba(244, 243, 241, 0.86);
+  color: #111;
+}
+[data-theme='light'] nav.top.solid .menu > li > a,
+[data-theme='light'] nav.top.solid .menu > li > button,
+[data-theme='light'] nav.top.solid .lang {
+  color: #111;
+}
+[data-theme='light'] nav.top.solid .brand svg use,
+[data-theme='light'] nav.top.solid .themebtn,
+[data-theme='light'] nav.top.solid .burger {
+  filter: none;
+}
+[data-theme='light'] nav.top.solid .themebtn,
+[data-theme='light'] nav.top.solid .burger {
+  border-color: #bbb;
+  color: #111;
+  background: transparent;
+}
+[data-theme='light'] nav.top.solid .burger i {
+  background: #111;
+  box-shadow:
+    0 6px 0 #111,
+    0 -6px 0 #111;
+}
+[data-theme='light'] nav.top.solid .brand {
+  filter: invert(1) hue-rotate(180deg);
+}
+[data-theme='light'] .mega {
+  background: rgba(244, 243, 241, 0.97);
+  color: #111;
+}
+[data-theme='light'] .mega .mi {
+  background: #e9e7e3;
+}
+[data-theme='light'] .mega .side {
+  color: #555;
+}
+[data-theme='light'] .mega .side .big {
+  color: #111;
+}
+[data-theme='light'] .mob {
+  background: var(--bg);
+  color: #111;
+}
+[data-theme='light'] .mob .x {
+  color: #111;
+  border-color: #bbb;
+}
+[data-theme='light'] .btn.line {
+  border-color: rgba(0, 0, 0, 0.35);
+  color: #111;
+  background: transparent;
+}
+[data-theme='light'] .btn.line:hover {
+  border-color: #111;
+}
+[data-theme='light'] .film .btn.line,
+[data-theme='light'] .phero .btn.line,
+[data-theme='light'] .cta .btn.line,
+[data-theme='light'] .card .btn.line,
+[data-theme='light'] .map-card .btn.line {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+[data-theme='light'] .kicker {
+  color: #333;
+}
+[data-theme='light'] .feats div {
+  background: rgba(255, 255, 255, 0.9);
+}
+[data-theme='light'] .welcome .statement .w {
+  color: #111;
+}
+[data-theme='light'] .marq {
+  background: #ebe9e5;
+}
+[data-theme='light'] .marq span:nth-child(even) {
+  -webkit-text-stroke: 1.5px #aaa;
+}
+[data-theme='light'] .card {
+  background: #ddd;
+}
+[data-theme='light'] .prices .par img {
+  opacity: 0.12;
+}
+[data-theme='light'] .prices .par::after {
+  background: linear-gradient(
+    180deg,
+    var(--bg) 0%,
+    rgba(244, 243, 241, 0.75) 30%,
+    rgba(244, 243, 241, 0.75) 70%,
+    var(--bg) 100%
+  );
+}
+[data-theme='light'] .veh {
+  background: #fff;
+  color: #444;
+}
+[data-theme='light'] .veh svg {
+  color: #aaa;
+}
+[data-theme='light'] .veh[aria-checked='true'] {
+  color: #111;
+  background: #fff4f4;
+}
+[data-theme='light'] .veh[aria-checked='true'] svg {
+  color: #111;
+}
+[data-theme='light'] .veh svg circle {
+  fill: #fff;
+}
+[data-theme='light'] .lvl {
+  background: #fff;
+  color: #111;
+}
+[data-theme='light'] .lvl .lv i {
+  background: #ddd;
+}
+[data-theme='light'] .sum,
+[data-theme='light'] form,
+[data-theme='light'] .steps .st,
+[data-theme='light'] .pk article {
+  background: #fff;
+}
+[data-theme='light'] .sum-top span,
+[data-theme='light'] .mt b {
+  color: #111;
+}
+[data-theme='light'] .mt span {
+  color: #444;
+}
+[data-theme='light'] .mt .tr {
+  background: #e5e5e5;
+}
+[data-theme='light'] .incl {
+  color: #555;
+}
+[data-theme='light'] .incl li {
+  border-top-color: #eee;
+}
+[data-theme='light'] .incl li.nw,
+[data-theme='light'] .incl li.all {
+  color: #111;
+}
+[data-theme='light'] input,
+[data-theme='light'] select,
+[data-theme='light'] textarea {
+  background: #f8f8f7;
+  color: #111;
+  border-color: #ccc;
+}
+[data-theme='light'] .alist .it {
+  opacity: 0.3;
+}
+[data-theme='light'] .alist .it.on {
+  opacity: 1;
+}
+[data-theme='light'] .reel {
+  background: #ddd;
+}
+[data-theme='light'] .arrows button {
+  color: #111;
+}
+[data-theme='light'] .nextsvc b {
+  color: #111;
+}
+[data-theme='light'] .nextsvc:hover b {
+  color: var(--red);
+}
+[data-theme='light'] .adv .count {
+  color: #fff;
+}
+[data-theme='light'] #trail {
+  mix-blend-mode: multiply;
+}
+[data-theme='light'] .cta h2 {
+  color: #fff;
+}
+
+.phero h1 .wd {
+  display: inline-block;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .phero {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+  .phero h1 {
+    font-size: clamp(38px, 12vw, 64px);
+    line-height: 0.95;
+  }
+  .phero .in {
+    padding-bottom: 20px;
+  }
+}

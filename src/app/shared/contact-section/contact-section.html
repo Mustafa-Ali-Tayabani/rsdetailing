@@ -1,0 +1,42 @@
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div class="info rv">
+      <div class="kicker"><i></i>{{ kicker() }}</div>
+      <h2>{{ title() }}</h2>
+      @if (lede()) {
+        <p class="lede">{{ lede() }}</p>
+      }
+      <dl>
+        <dt>Workshop</dt>
+        <dd><a [href]="contact.mapsUrl">{{ contact.street }}<br />{{ contact.city }}</a></dd>
+        <dt>Phone</dt>
+        <dd><a [href]="contact.phoneHref">{{ contact.phone }}</a></dd>
+        <dt>E-mail</dt>
+        <dd><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></dd>
+        <dt>Hours</dt>
+        <dd>{{ contact.hoursShort }}<br />Saturday and Sunday closed</dd>
+      </dl>
+    </div>
+
+    <form class="rsform rv" novalidate [formGroup]="form" (ngSubmit)="submit()">
+      <div class="two">
+        <label>Name<input formControlName="name" autocomplete="name" required /></label>
+        <label>E-mail<input formControlName="email" type="email" autocomplete="email" required /></label>
+      </div>
+      <div class="two">
+        <label>Vehicle<input formControlName="vehicle" placeholder="e.g. Porsche 911 Carrera 4S" /></label>
+        <label>
+          Interested in
+          <select formControlName="package">
+            @for (o of options; track o) {
+              <option [value]="o">{{ o }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <label>Message<textarea formControlName="message"></textarea></label>
+      <button class="btn red" type="submit" data-cursor="Send"><span>Send</span></button>
+      <p class="ok" role="status">{{ status() }}</p>
+    </form>
+  </div>
+</section>
