@@ -135,7 +135,8 @@
 .lvl .lv i.f {
   background: var(--red);
 }
-.lvl h3 {
+.lvl .lvl-name {
+  display: block;
   font-size: clamp(20px, 2vw, 26px);
   text-transform: uppercase;
 }

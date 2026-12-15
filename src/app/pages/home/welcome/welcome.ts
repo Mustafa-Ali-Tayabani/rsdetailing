@@ -29,7 +29,7 @@ import { MotionService } from '../../../core/services/motion.service';
                   <path [attr.d]="d" />
                 }
               </svg>
-              <b>{{ f.title }}</b><span>{{ f.text }}</span>
+              <h3 class="h-plain"><b>{{ f.title }}</b></h3><span>{{ f.text }}</span>
             </div>
           }
         </div>

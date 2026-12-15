@@ -1,3 +1,9 @@
+/** The live address of the site. Canonical URLs, the sitemap and structured data use it. */
+export const SITE_URL = 'https://rsdetailing.ch';
+
+/** Shared when a page is posted on social media or in chat apps (1200×630). */
+export const SHARE_IMAGE = '/img/og-image.jpg';
+
 /** Business details used across the site. Change them here only. */
 export const CONTACT = {
   name: 'RS Detailing',
@@ -6,6 +12,15 @@ export const CONTACT = {
   email: 'info@rsdetailing.ch',
   street: '15-17 Chemin du Faubourg de Cruseilles',
   city: '1227 Carouge, Geneva',
+  postalCode: '1227',
+  locality: 'Carouge',
+  region: 'Geneva',
+  regionCode: 'CH-GE',
+  country: 'CH',
+  /** From OpenStreetMap for 15 Chemin du Faubourg-de-Cruseilles. */
+  latitude: 46.1802158,
+  longitude: 6.1361007,
+  founded: '2021',
   mapsUrl: 'https://maps.google.com/?q=15-17+Chemin+du+Faubourg+de+Cruseilles,+1227+Carouge',
   directionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=15-17+Chemin+du+Faubourg+de+Cruseilles,+1227+Carouge',

@@ -10,7 +10,8 @@ import { PARTNERS } from '../../../core/data/home.data';
   template: `
     <section class="partners" aria-label="Our partners">
       <div class="wrap partners-head">
-        <div class="kicker"><i></i>Our partners</div>
+        <h2 class="sr-only">Our partners</h2>
+        <div class="kicker" aria-hidden="true"><i></i>Our partners</div>
         <p>Brands and specialists we work with.</p>
       </div>
       <div class="marquee">

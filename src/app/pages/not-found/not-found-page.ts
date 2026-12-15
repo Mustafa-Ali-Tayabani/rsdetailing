@@ -33,6 +33,6 @@ export class NotFoundPage {
   protected readonly services = SERVICES;
 
   constructor() {
-    inject(SeoService).set({ title: 'Page not found · RS Detailing', description: 'This page does not exist.' });
+    inject(SeoService).set({ title: 'Page not found · RS Detailing', description: 'This page does not exist.', path: '/404', noindex: true });
   }
 }

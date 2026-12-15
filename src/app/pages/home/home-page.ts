@@ -5,8 +5,10 @@ import { SERVICES } from '../../core/data/services.data';
 import { CONTACT } from '../../core/data/site.data';
 import { MotionService } from '../../core/services/motion.service';
 import { SeoService } from '../../core/services/seo.service';
+import { businessSchema, faqSchema, webPageSchema, websiteSchema } from '../../core/seo/structured-data';
 import { ContactSection } from '../../shared/contact-section/contact-section';
 import { Advantages } from './advantages/advantages';
+import { Faq } from './faq/faq';
 import { FilmHero } from './film-hero/film-hero';
 import { Partners } from './partners/partners';
 import { Pricing } from './pricing/pricing';
@@ -16,7 +18,7 @@ import { Welcome } from './welcome/welcome';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, FilmHero, Welcome, ServicesTrack, Pricing, Advantages, Partners, RecentWork, ContactSection],
+  imports: [RouterLink, FilmHero, Welcome, ServicesTrack, Pricing, Advantages, Partners, RecentWork, Faq, ContactSection],
   template: `
     <app-film-hero />
     <app-welcome />
@@ -34,6 +36,7 @@ import { Welcome } from './welcome/welcome';
     <app-advantages />
     <app-partners />
     <app-recent-work />
+    <app-faq />
 
     <section class="cta" aria-label="Book">
       <div class="par"><img src="/img/garage.webp" alt="" loading="lazy" /></div>
@@ -56,9 +59,14 @@ export class HomePage {
   protected readonly marquee = Array.from({ length: 3 }, () => SERVICES.map((s) => s.marquee)).flat();
 
   constructor() {
+    const title = 'Car Detailing in Geneva · Polishing & Ceramic · RS Detailing';
+    const description =
+      'Car and motorcycle detailing workshop in Carouge, Geneva: paint polishing, ceramic coating, interior care and bodywork. Packages from CHF 250.';
     inject(SeoService).set({
-      title: 'RS Detailing · Car detailing workshop in Carouge, Geneva',
-      description: 'Car detailing, polishing and ceramic protection in Carouge, Geneva. Packages from CHF 250.',
+      title,
+      description,
+      path: '/',
+      schema: [businessSchema(), websiteSchema(), webPageSchema({ path: '/', title, description }), faqSchema()],
     });
 
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

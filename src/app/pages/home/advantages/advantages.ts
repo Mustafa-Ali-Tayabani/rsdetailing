@@ -19,7 +19,7 @@ import { MotionService } from '../../../core/services/motion.service';
           <h2>Benefits</h2>
           <div class="alist">
             @for (a of items; track a.title; let k = $index) {
-              <div class="it" [class.on]="k === active()"><b>{{ a.title }}</b><p>{{ a.text }}</p></div>
+              <div class="it" [class.on]="k === active()"><h3 class="h-plain"><b>{{ a.title }}</b></h3><p>{{ a.text }}</p></div>
             }
           </div>
         </div>

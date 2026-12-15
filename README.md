@@ -43,6 +43,13 @@ vercel.json                  Build settings, redirects from the old .html URLs, 
 - **A new service:** add it to `SERVICES` in `services.data.ts` and its page content to `service-details.data.ts`. The route, menus, footer and prerendering pick it up.
 - **A partner logo:** drop the file in `public/img/partners/` and add it to `PARTNERS` in `home.data.ts`.
 
+## SEO
+
+- **Per page:** each page sets its title, description, canonical URL, Open Graph/Twitter tags and JSON-LD through `SeoService`. All of it is baked into the prerendered HTML.
+- **Structured data** (`core/seo/structured-data.ts`): the workshop as a local `AutoRepair` business with address, coordinates, opening hours and prices; a `Service` and breadcrumbs per service page; an `FAQPage` for the home page FAQ.
+- **Crawler files:** `public/robots.txt` allows all crawlers. `sitemap.xml` is generated after every build from the prerendered pages (`scripts/generate-sitemap.mjs`). `public/llms.txt` summarises the business for AI assistants: **update it when prices or hours change**, along with `FAQS` in `home.data.ts`.
+- **Domain:** set once in `SITE_URL` (`site.data.ts`), plus `robots.txt`, `llms.txt` and the sitemap script.
+
 ## Notes
 
 - **Animations:** components build their scroll animations with `MotionService.context()` and revert them when destroyed, so nothing leaks between pages.

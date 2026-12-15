@@ -8,6 +8,9 @@ import { nextService } from '../../core/data/services.data';
 import { LoaderService } from '../../core/services/loader.service';
 import { MotionService } from '../../core/services/motion.service';
 import { SeoService } from '../../core/services/seo.service';
+import {
+  breadcrumbSchema, businessSchema, serviceSchema, webPageSchema,
+} from '../../core/seo/structured-data';
 import { ContactSection } from '../../shared/contact-section/contact-section';
 import { Media } from '../../shared/media';
 
@@ -38,7 +41,22 @@ export class ServicePage {
     // A plain effect also runs while prerendering, so each page's HTML carries its own title.
     effect(() => {
       const s = this.service();
-      seo.set({ title: s.metaTitle, description: s.metaDescription });
+      const path = '/' + s.slug;
+      seo.set({
+        title: s.metaTitle,
+        description: s.metaDescription,
+        path,
+        schema: [
+          businessSchema(),
+          webPageSchema({ path, title: s.metaTitle, description: s.metaDescription }),
+          serviceSchema(s),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Our services', path: '/#service' },
+            { name: s.name, path },
+          ]),
+        ],
+      });
     });
 
     // Browser only. Re-runs when the service changes (e.g. via "Next service"),

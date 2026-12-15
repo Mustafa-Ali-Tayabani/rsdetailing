@@ -15,8 +15,9 @@ import { SiteLoader } from './layout/site-loader/site-loader';
     <app-logo-sprite />
     <app-site-loader />
     <app-cursor />
+    <a class="skip-link" href="#main" (click)="skipToContent($event)">Skip to content</a>
     <app-header />
-    <main>
+    <main id="main" tabindex="-1">
       <router-outlet />
     </main>
     <app-footer />
@@ -27,5 +28,11 @@ export class App {
   constructor() {
     const motion = inject(MotionService);
     afterNextRender(() => motion.start());
+  }
+
+  /** With <base href="/"> a bare "#main" link would load the home page, so focus the content directly. */
+  protected skipToContent(e: Event): void {
+    e.preventDefault();
+    document.getElementById('main')?.focus();
   }
 }

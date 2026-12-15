@@ -1,0 +1,5 @@
+# RS Detailing: every page may be crawled, by search engines and AI assistants alike.
+User-agent: *
+Allow: /
+
+Sitemap: https://rsdetailing.ch/sitemap.xml

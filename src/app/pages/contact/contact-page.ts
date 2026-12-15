@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CONTACT } from '../../core/data/site.data';
 import { MotionService } from '../../core/services/motion.service';
 import { SeoService } from '../../core/services/seo.service';
+import { breadcrumbSchema, businessSchema, webPageSchema } from '../../core/seo/structured-data';
 import { ContactSection } from '../../shared/contact-section/contact-section';
 import { LocationMap } from '../../shared/location-map/location-map';
 
@@ -35,9 +36,20 @@ export class ContactPage {
   protected readonly contact = CONTACT;
 
   constructor() {
+    const title = 'Contact & Directions · RS Detailing Carouge, Geneva';
+    const description = `Book car detailing in Carouge, Geneva: call ${CONTACT.phone} or write to ${CONTACT.email}. Open Monday to Friday, 9:00 to 17:00.`;
     inject(SeoService).set({
-      title: 'Contact · RS Detailing Carouge',
-      description: `Contact RS Detailing in Carouge, Geneva: ${CONTACT.phone}, ${CONTACT.email}, Monday to Friday 9:00 to 17:00.`,
+      title,
+      description,
+      path: '/contact',
+      schema: [
+        businessSchema(),
+        webPageSchema({ path: '/contact', title, description, type: 'ContactPage' }),
+        breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ]),
+      ],
     });
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const motion = inject(MotionService);

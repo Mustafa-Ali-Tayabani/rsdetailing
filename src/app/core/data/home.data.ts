@@ -138,3 +138,50 @@ export const FORM_OPTIONS: readonly string[] = [
   'Motorcycle detailing',
   'Body',
 ];
+
+/**
+ * Frequently asked questions, shown on the home page and published as FAQPage
+ * structured data. Every answer restates facts found elsewhere on the site;
+ * keep them in step when prices or hours change.
+ */
+export const FAQS: readonly { question: string; answer: string }[] = [
+  {
+    question: 'Where is RS Detailing located?',
+    answer:
+      'Our workshop is at 15-17 Chemin du Faubourg de Cruseilles, 1227 Carouge, in the canton of Geneva, Switzerland. We work on cars and motorcycles from across Geneva.',
+  },
+  {
+    question: 'What are your opening hours?',
+    answer: 'Monday to Friday, 9:00 to 17:00. We are closed on Saturday and Sunday.',
+  },
+  {
+    question: 'How much does car detailing cost in Geneva at RS Detailing?',
+    answer:
+      'Our packages start at CHF 250. Initial Radiance (exterior and interior wash) costs CHF 250 to 350, Advanced Prestige (adds a two-pass polish and interior care) CHF 2’000 to 2’500, and Absolute Elegance (three-pass polish and ceramic protection) CHF 3’800 to 5’000. The price depends on the vehicle: coupé, GT and supercar; saloon, estate and small SUV; or MPV and large SUV.',
+  },
+  {
+    question: 'How long does ceramic protection last?',
+    answer:
+      'In our Absolute Elegance package, the ceramic coating on the bodywork lasts at least 36 months. The ceramic on joints, exterior plastics, rims and brake calipers lasts 12 months. Ask the workshop for the conditions.',
+  },
+  {
+    question: 'What is the difference between polishing and lustrage?',
+    answer:
+      'Polishing removes micro-scratches and restores the clarity of the paint: our three-pass polish removes about 90% of micro-scratches. Lustrage is lighter: it removes swirls and holograms to bring back gloss, but corrects very few micro-scratches.',
+  },
+  {
+    question: 'Do you detail motorcycles?',
+    answer:
+      'Yes. Motorcycle detailing costs between CHF 80 and CHF 150 and includes a precise exterior wash and a protective wax finish.',
+  },
+  {
+    question: 'Do you repair car interiors and motorcycle seats?',
+    answer:
+      'Yes. Our upholstery and saddlery service renovates seats, deep-cleans fabrics and restores door panels and dashboards. Motorcycle seat repairs start at CHF 120, and custom BMW GS seats for two at CHF 800.',
+  },
+  {
+    question: 'How do I book an appointment?',
+    answer:
+      'Call +41 79 386 84 48, write to info@rsdetailing.ch, or send the form on our website. Tell us about your vehicle and we will reply with a quote.',
+  },
+];
