@@ -25,9 +25,9 @@ export const PACKAGE_PRICES: readonly (readonly [number, number, number])[] = [
 
 /** How full each summary bar is (0–1), per package, in the order of `meterLabels`. */
 export const PACKAGE_METER_FILLS: readonly (readonly number[])[] = [
-  [0, 0, 0, 0],
-  [2 / 3, 0, 1, 0.5],
-  [1, 1, 1, 0.9],
+  [0, 0, 0],
+  [2 / 3, 0, 0.5],
+  [1, 1, 0.9],
 ];
 
 export interface VehicleCategory {

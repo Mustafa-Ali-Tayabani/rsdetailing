@@ -160,14 +160,9 @@ export const SITE_FR: SiteText = {
     categories: [
       { label: 'Coupé, GT, Supercar', short: 'coupé' },
       { label: 'Berline, Break, Petit SUV', short: 'berline' },
-      { label: 'Monospace, Grand SUV', short: 'monospace' },
+      { label: 'Monospace, Grand SUV, Supercar', short: 'monospace' },
     ],
-    meterLabels: [
-      'Passes de polissage',
-      'Céramique carrosserie',
-      'Soin intérieur',
-      'Micro-rayures éliminées',
-    ],
+    meterLabels: ['Passes de polissage', 'Céramique carrosserie', 'Micro-rayures éliminées'],
     packages: [
       {
         name: 'Éclat Initial',
@@ -183,11 +178,11 @@ export const SITE_FR: SiteText = {
           'Lavage des passages de roues et des étriers de freins',
           'Nettoyage du compartiment moteur',
         ],
-        meterValues: ['Aucune', 'Non inclus', 'Non inclus', 'Non inclus'],
+        meterValues: ['Aucune', 'Non inclus', 'Non inclus'],
       },
       {
         name: 'Avancé Prestige',
-        subtitle: 'Tout le pack classique, plus',
+        subtitle: 'Extérieur & intérieur',
         includesLower: 'Tout le pack classique',
         items: [
           'Dépoussiérage approfondi (pinceau)',
@@ -200,11 +195,11 @@ export const SITE_FR: SiteText = {
           'Traitement hydrophobe',
           'Finition satinée des pneus',
         ],
-        meterValues: ['2 passes', 'Non inclus', 'Inclus', 'Polissage 2 passes'],
+        meterValues: ['2 passes', 'Non inclus', 'Polissage 2 passes'],
       },
       {
         name: 'Élégance Absolue',
-        subtitle: 'Tout le pack classique & avancé, plus',
+        subtitle: 'Extérieur & intérieur',
         includesLower: 'Tout le pack classique & avancé',
         items: [
           'Suppression des résidus de poussière de freins sur les jantes',
@@ -214,7 +209,7 @@ export const SITE_FR: SiteText = {
           'Céramique sur les joints et plastiques extérieurs. Durée 12 mois*',
           'Céramique sur les jantes et les étriers de freins. Durée 12 mois*',
         ],
-        meterValues: ['3 passes', '36 mois minimum*', 'Inclus', 'Environ 90 %'],
+        meterValues: ['3 passes', '36 mois minimum*', 'Environ 90 %'],
       },
     ],
   },
@@ -330,7 +325,7 @@ export const SITE_FR: SiteText = {
       {
         question: 'Comment prendre rendez-vous ?',
         answer:
-          'Appelez le +41 79 386 84 48, écrivez à info@rsdetailing.ch ou envoyez le formulaire de notre site. Décrivez-nous votre véhicule et nous vous répondrons avec un devis.',
+          'Appelez le +41 78 266 69 66 ou le +41 22 344 00 94, écrivez à info@rsdetailing.ch ou envoyez le formulaire de notre site. Décrivez-nous votre véhicule et nous vous répondrons avec un devis.',
       },
     ],
   },

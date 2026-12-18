@@ -155,14 +155,9 @@ export const SITE_EN = {
     categories: [
       { label: 'Coupé, GT, Supercar', short: 'coupé' },
       { label: 'Saloon, Estate, Small SUV', short: 'saloon' },
-      { label: 'MPV, Large SUV', short: 'MPV' },
+      { label: 'MPV, Large SUV, Supercar', short: 'MPV' },
     ],
-    meterLabels: [
-      'Polishing passes',
-      'Ceramic on the body',
-      'Interior care',
-      'Micro-scratches removed',
-    ],
+    meterLabels: ['Polishing passes', 'Ceramic on the body', 'Micro-scratches removed'],
     packages: [
       {
         name: 'Initial Radiance',
@@ -178,11 +173,11 @@ export const SITE_EN = {
           'Washing wheel arches and brake calipers',
           'Cleaning engine compartment',
         ],
-        meterValues: ['None', 'Not included', 'Not included', 'Not included'],
+        meterValues: ['None', 'Not included', 'Not included'],
       },
       {
         name: 'Advanced Prestige',
-        subtitle: 'All the classic pack, plus',
+        subtitle: 'Exterior & interior',
         includesLower: 'All the classic pack',
         items: [
           'Thorough dusting (brush)',
@@ -195,11 +190,11 @@ export const SITE_EN = {
           'Hydrophobic treatment',
           'Satin tire finish',
         ],
-        meterValues: ['2 passes', 'Not included', 'Included', 'Two-pass polish'],
+        meterValues: ['2 passes', 'Not included', 'Two-pass polish'],
       },
       {
         name: 'Absolute Elegance',
-        subtitle: 'All Classic & Advanced Pack, plus',
+        subtitle: 'Exterior & interior',
         includesLower: 'All Classic & Advanced Pack',
         items: [
           'Removing brake dust residue from rims',
@@ -209,7 +204,7 @@ export const SITE_EN = {
           'Ceramic on joints and exterior plastics. Duration 12 months*',
           'Ceramic on the rims and brake calipers. Duration 12 months*',
         ],
-        meterValues: ['3 passes', '36 months minimum*', 'Included', 'About 90%'],
+        meterValues: ['3 passes', '36 months minimum*', 'About 90%'],
       },
     ],
   },
@@ -328,7 +323,7 @@ export const SITE_EN = {
       {
         question: 'How do I book an appointment?',
         answer:
-          'Call +41 79 386 84 48, write to info@rsdetailing.ch, or send the form on our website. Tell us about your vehicle and we will reply with a quote.',
+          'Call +41 78 266 69 66 or +41 22 344 00 94, write to info@rsdetailing.ch, or send the form on our website. Tell us about your vehicle and we will reply with a quote.',
       },
     ],
   },

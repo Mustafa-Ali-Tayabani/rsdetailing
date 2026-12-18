@@ -30,6 +30,12 @@ export function businessSchema(c: Content): object {
     logo: url('/favicon.svg'),
     image: url(SHARE_IMAGE),
     telephone: CONTACT.phone.replace(/\s/g, ''),
+    contactPoint: [CONTACT.phone, CONTACT.landline].map((n) => ({
+      '@type': 'ContactPoint',
+      telephone: n.replace(/\s/g, ''),
+      contactType: 'customer service',
+      availableLanguage: ['French', 'English'],
+    })),
     email: CONTACT.email,
     foundingDate: CONTACT.founded,
     priceRange: `CHF ${minPrice}–${maxPrice}`,

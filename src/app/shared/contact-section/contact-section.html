@@ -11,7 +11,10 @@
         <dt>{{ cs.workshop }}</dt>
         <dd><a [href]="contact.mapsUrl">{{ contact.street }}<br />{{ contact.town }}, {{ t.canton }}</a></dd>
         <dt>{{ cs.phone }}</dt>
-        <dd><a [href]="contact.phoneHref">{{ contact.phone }}</a></dd>
+        <dd>
+          <a [href]="contact.phoneHref">{{ contact.phone }}</a><br />
+          <a [href]="contact.landlineHref">{{ contact.landline }}</a>
+        </dd>
         <dt>{{ cs.email }}</dt>
         <dd><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></dd>
         <dt>{{ cs.hours }}</dt>

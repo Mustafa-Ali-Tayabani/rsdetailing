@@ -7,8 +7,11 @@ export const SHARE_IMAGE = '/img/og-image.jpg';
 /** Business details used across the site. Change them here only. */
 export const CONTACT = {
   name: 'RS Detailing',
-  phone: '+41 79 386 84 48',
-  phoneHref: 'tel:+41793868448',
+  phone: '+41 78 266 69 66',
+  phoneHref: 'tel:+41782666966',
+  /** Workshop landline. */
+  landline: '+41 22 344 00 94',
+  landlineHref: 'tel:+41223440094',
   email: 'info@rsdetailing.ch',
   street: '15-17 Chemin du Faubourg de Cruseilles',
   /** Postcode and town; the canton name is added per language. */
