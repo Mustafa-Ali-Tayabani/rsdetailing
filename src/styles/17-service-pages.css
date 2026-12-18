@@ -47,7 +47,8 @@
   position: relative;
   z-index: 2;
   padding: 0 max(5vw, 16px) clamp(50px, 10vh, 110px);
-  max-width: 1280px;
+  /* Same content edge as .wrap in the sections below: 1280px plus the side padding. */
+  max-width: calc(1280px + 2 * max(5vw, 16px));
   width: 100%;
   margin: 0 auto;
 }
