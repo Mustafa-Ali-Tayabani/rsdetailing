@@ -1,7 +1,6 @@
 .map {
   position: relative;
-  aspect-ratio: 16 / 8;
-  min-height: 460px;
+  height: clamp(460px, 50vw, 720px);
   border: 1px solid var(--line);
   overflow: hidden;
   background: #0b0b0b;
@@ -171,8 +170,7 @@ iframe {
 
 @media (max-width: 700px) {
   .map {
-    aspect-ratio: auto;
-    min-height: 0;
+    height: auto;
     display: flex;
     flex-direction: column;
   }

@@ -11,7 +11,7 @@ const NAMES = { fr: 'Français', en: 'English' } as const;
   imports: [RouterLink],
   template: `
     @for (l of langs; track l) {
-      <a
+      <a translate="no"
         [routerLink]="i18n.alternates()[l]"
         [attr.hreflang]="l"
         [attr.lang]="l"

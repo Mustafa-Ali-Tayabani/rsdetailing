@@ -5,7 +5,7 @@
     <div class="crumb">
       <a [routerLink]="c.paths.home">{{ t.common.home }}</a> / <a [routerLink]="c.paths.home" fragment="service">{{ t.nav.services }}</a> / <b>{{ s.name }}</b>
     </div>
-    <h1 #headline [style.--word]="longestWord()">
+    <h1 #headline translate="no" [style.--word]="longestWord()">
       @for (word of headlineWords(); track $index) {
         <span class="wd">@for (ch of word; track $index) {<span class="ch">{{ ch }}</span>}</span>{{ ' ' }}
       }

@@ -22,7 +22,7 @@
     </li>
   </ul>
 
-  <a class="lang" [routerLink]="other.path" [attr.hreflang]="other.lang" [attr.lang]="other.lang" [attr.aria-label]="t.nav.otherLanguage">{{ other.lang.toUpperCase() }}</a>
+  <a class="lang" translate="no" [routerLink]="other.path" [attr.hreflang]="other.lang" [attr.lang]="other.lang" [attr.aria-label]="t.nav.otherLanguage">{{ other.lang.toUpperCase() }}</a>
   <app-theme-toggle />
   <a class="btn red" [routerLink]="[]" fragment="contact" [attr.data-cursor]="t.cursor.book"><span>{{ t.nav.book }}</span></a>
   <button class="burger" type="button" [attr.aria-label]="t.nav.openMenu" aria-controls="mob" [attr.aria-expanded]="mobileOpen()" (click)="setMobile(true)"><i></i></button>

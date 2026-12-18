@@ -154,7 +154,7 @@ export const SERVICES_EN: readonly ServiceText[] = [
       'Lustrage in Carouge, Geneva: we remove swirls and holograms to bring back your paint’s gloss and depth. A lighter alternative to full polishing.',
     intro:
       "To restore your vehicle to its former glory. At RS DETAILING, we understand the importance of revealing your car's original shine while eliminating imperfections. Explore how our polishing expertise can restore your vehicle to a smooth, shiny finish, leaving a lasting impression.",
-    stepsTitle: 'Our polishing service in Geneva',
+    stepsTitle: 'Our lustrage service in Geneva',
     steps: [
       {
         icon: I.sparkle,

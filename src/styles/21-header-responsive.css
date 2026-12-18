@@ -222,4 +222,8 @@ nav.top .menu > li {
   .welcome .statement {
     font-size: clamp(22px, 2.3vw, 34px);
   }
+  /* The title shares the row with the picture: its longest word must fit half the width. */
+  .welcome h2 {
+    font-size: clamp(34px, 4vw, 62px);
+  }
 }

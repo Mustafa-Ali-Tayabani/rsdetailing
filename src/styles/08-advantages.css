@@ -58,7 +58,8 @@
   font-stretch: 125%;
   font-style: italic;
   font-weight: 800;
-  font-size: clamp(26px, 3.2vw, 46px);
+  font-size: clamp(26px, 3vw, 44px);
+  overflow-wrap: break-word;
   text-transform: uppercase;
   line-height: 1.05;
   margin-bottom: 12px;
@@ -83,5 +84,8 @@
   .alist .it {
     padding: 32px 0;
     opacity: 1;
+  }
+  .alist b {
+    font-size: clamp(20px, 6.6vw, 34px);
   }
 }
