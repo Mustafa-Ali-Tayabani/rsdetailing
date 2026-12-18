@@ -3,8 +3,9 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { gsap } from 'gsap';
-import { ServiceDetail } from '../../core/models/service.model';
-import { nextService } from '../../core/data/services.data';
+import { nextService, serviceById } from '../../core/data/services.data';
+import { I18n } from '../../core/i18n/i18n.service';
+import { Service } from '../../core/models/service.model';
 import { LoaderService } from '../../core/services/loader.service';
 import { MotionService } from '../../core/services/motion.service';
 import { SeoService } from '../../core/services/seo.service';
@@ -26,11 +27,15 @@ import { Media } from '../../shared/media';
 })
 export class ServicePage {
   /** Bound from the route's resolved data. */
-  readonly service = input.required<ServiceDetail>();
+  readonly service = input.required<Service>();
 
-  protected readonly next = computed(() => nextService(this.service().slug));
+  protected readonly c = inject(I18n).content();
+  protected readonly t = this.c.text;
+  protected readonly next = computed(() => nextService(this.c.lang, this.service().id));
   /** The headline split into words of characters, for the letter-by-letter entrance. */
   protected readonly headlineWords = computed(() => this.service().name.split(' ').map((w) => [...w]));
+  /** Letters in the longest headline word; the CSS sizes the headline so it fits. */
+  protected readonly longestWord = computed(() => Math.max(...this.headlineWords().map((w) => w.length)));
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(MotionService);
@@ -41,19 +46,19 @@ export class ServicePage {
     // A plain effect also runs while prerendering, so each page's HTML carries its own title.
     effect(() => {
       const s = this.service();
-      const path = '/' + s.slug;
+      const c = this.c;
       seo.set({
         title: s.metaTitle,
         description: s.metaDescription,
-        path,
+        paths: { fr: serviceById('fr', s.id).path, en: serviceById('en', s.id).path },
         schema: [
-          businessSchema(),
-          webPageSchema({ path, title: s.metaTitle, description: s.metaDescription }),
-          serviceSchema(s),
+          businessSchema(c),
+          webPageSchema(c, { path: s.path, title: s.metaTitle, description: s.metaDescription }),
+          serviceSchema(c, s),
           breadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Our services', path: '/#service' },
-            { name: s.name, path },
+            { name: c.text.common.home, path: c.paths.home },
+            { name: c.text.nav.services, path: c.paths.home + '#service' },
+            { name: s.name, path: s.path },
           ]),
         ],
       });

@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, signal, viewChild,
 } from '@angular/core';
 import { gsap } from 'gsap';
+import { I18n } from '../../core/i18n/i18n.service';
 import { LoaderService } from '../../core/services/loader.service';
 import { Logo } from '../logo/logo';
 
@@ -25,6 +26,7 @@ const MIN_MS = 1600;
 })
 export class SiteLoader {
   protected readonly loader = inject(LoaderService);
+  protected readonly i18n = inject(I18n);
   private readonly root = viewChild<ElementRef<HTMLElement>>('root');
   private readonly dash = viewChild<ElementRef<HTMLElement>>('dash');
   private readonly needle = viewChild<ElementRef<SVGGElement>>('needle');

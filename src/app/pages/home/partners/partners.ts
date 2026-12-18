@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PARTNERS } from '../../../core/data/home.data';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 /**
  * Partner logos on an endless marquee. The list is drawn twice and the row slides
@@ -8,11 +9,11 @@ import { PARTNERS } from '../../../core/data/home.data';
 @Component({
   selector: 'app-partners',
   template: `
-    <section class="partners" aria-label="Our partners">
+    <section class="partners" aria-labelledby="partners-title">
       <div class="wrap partners-head">
-        <h2 class="sr-only">Our partners</h2>
-        <div class="kicker" aria-hidden="true"><i></i>Our partners</div>
-        <p>Brands and specialists we work with.</p>
+        <h2 class="sr-only" id="partners-title">{{ t.partners.title }}</h2>
+        <div class="kicker" aria-hidden="true"><i></i>{{ t.partners.title }}</div>
+        <p>{{ t.partners.lede }}</p>
       </div>
       <div class="marquee">
         <ul class="row">
@@ -30,5 +31,6 @@ import { PARTNERS } from '../../../core/data/home.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Partners {
+  protected readonly t = inject(I18n).t();
   protected readonly partners = PARTNERS;
 }

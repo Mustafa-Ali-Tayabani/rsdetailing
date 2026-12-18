@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CONTACT } from '../../core/data/site.data';
+import { I18n } from '../../core/i18n/i18n.service';
+import { localePath } from '../../core/i18n/lang';
 import { MotionService } from '../../core/services/motion.service';
 import { SeoService } from '../../core/services/seo.service';
 import { breadcrumbSchema, businessSchema, webPageSchema } from '../../core/seo/structured-data';
@@ -14,9 +16,9 @@ import { LocationMap } from '../../shared/location-map/location-map';
     <header class="phero phero-short" id="top">
       <div class="bg"><img src="/img/garage.webp" alt="" /></div>
       <div class="in">
-        <div class="crumb"><a routerLink="/">Home</a> / <b>Contact</b></div>
-        <h1>Contact</h1>
-        <p>Make an appointment at our workshop in Carouge. Call us, write to us, or send the form and we will come back to you with a quote.</p>
+        <div class="crumb"><a [routerLink]="c.paths.home">{{ t.common.home }}</a> / <b>{{ t.contactPage.title }}</b></div>
+        <h1>{{ t.contactPage.title }}</h1>
+        <p>{{ t.contactPage.lede }}</p>
         <div class="act">
           <a class="btn red" [href]="contact.phoneHref"><span>{{ contact.phone }}</span></a>
           <a class="btn line" [href]="'mailto:' + contact.email"><span>{{ contact.email }}</span></a>
@@ -24,7 +26,7 @@ import { LocationMap } from '../../shared/location-map/location-map';
       </div>
     </header>
 
-    <app-contact-section kicker="Write to us" lede="" />
+    <app-contact-section [kicker]="t.contactPage.formKicker" lede="" />
 
     <section class="band band-flush">
       <div class="wrap"><app-location-map /></div>
@@ -34,20 +36,24 @@ import { LocationMap } from '../../shared/location-map/location-map';
 })
 export class ContactPage {
   protected readonly contact = CONTACT;
+  protected readonly c = inject(I18n).content();
+  protected readonly t = this.c.text;
 
   constructor() {
-    const title = 'Contact & Directions · RS Detailing Carouge, Geneva';
-    const description = `Book car detailing in Carouge, Geneva: call ${CONTACT.phone} or write to ${CONTACT.email}. Open Monday to Friday, 9:00 to 17:00.`;
+    const c = this.c;
+    const title = c.text.seo.contactTitle;
+    const description = c.text.seo.contactDescription(CONTACT.phone, CONTACT.email);
+    const path = c.paths.contact;
     inject(SeoService).set({
       title,
       description,
-      path: '/contact',
+      paths: { fr: localePath('fr', '/contact'), en: localePath('en', '/contact') },
       schema: [
-        businessSchema(),
-        webPageSchema({ path: '/contact', title, description, type: 'ContactPage' }),
+        businessSchema(c),
+        webPageSchema(c, { path, title, description, type: 'ContactPage' }),
         breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Contact', path: '/contact' },
+          { name: c.text.common.home, path: c.paths.home },
+          { name: c.text.contactPage.title, path },
         ]),
       ],
     });

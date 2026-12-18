@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ADVANTAGES } from '../../../core/data/home.data';
+import { I18n } from '../../../core/i18n/i18n.service';
 import { MotionService } from '../../../core/services/motion.service';
 
 /** A sticky picture with a counter; each advantage lights up as it crosses the middle of the screen. */
@@ -15,8 +15,8 @@ import { MotionService } from '../../../core/services/motion.service';
           <div class="count"><span>{{ counter() }}</span><small> / {{ pad(items.length) }}</small></div>
         </div>
         <div>
-          <div class="kicker"><i></i>Advantages</div>
-          <h2>Benefits</h2>
+          <div class="kicker"><i></i>{{ t.advantages.kicker }}</div>
+          <h2>{{ t.advantages.title }}</h2>
           <div class="alist">
             @for (a of items; track a.title; let k = $index) {
               <div class="it" [class.on]="k === active()"><h3 class="h-plain"><b>{{ a.title }}</b></h3><p>{{ a.text }}</p></div>
@@ -29,7 +29,8 @@ import { MotionService } from '../../../core/services/motion.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Advantages {
-  protected readonly items = ADVANTAGES;
+  protected readonly t = inject(I18n).t();
+  protected readonly items = this.t.advantages.items;
   protected readonly active = signal(-1);
   protected readonly counter = () => this.pad(Math.max(0, this.active()) + 1);
   protected pad = (n: number) => String(n).padStart(2, '0');

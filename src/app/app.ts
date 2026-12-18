@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { I18n } from './core/i18n/i18n.service';
 import { MotionService } from './core/services/motion.service';
 import { Cursor } from './layout/cursor/cursor';
 import { Footer } from './layout/footer/footer';
@@ -15,7 +16,7 @@ import { SiteLoader } from './layout/site-loader/site-loader';
     <app-logo-sprite />
     <app-site-loader />
     <app-cursor />
-    <a class="skip-link" href="#main" (click)="skipToContent($event)">Skip to content</a>
+    <a class="skip-link" href="#main" (click)="skipToContent($event)">{{ i18n.t().skipLink }}</a>
     <app-header />
     <main id="main" tabindex="-1">
       <router-outlet />
@@ -25,6 +26,8 @@ import { SiteLoader } from './layout/site-loader/site-loader';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  protected readonly i18n = inject(I18n);
+
   constructor() {
     const motion = inject(MotionService);
     afterNextRender(() => motion.start());

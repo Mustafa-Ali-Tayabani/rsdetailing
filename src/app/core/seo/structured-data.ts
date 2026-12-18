@@ -1,38 +1,40 @@
 /**
  * schema.org structured data (JSON-LD). Search engines use it for rich results
  * and local search; AI answer engines use it to describe the business correctly.
- * Built from the same data files as the pages, so the two never disagree.
+ * Built from the same content as the pages, in the page's language, so the two
+ * never disagree.
  */
-import { FAQS } from '../data/home.data';
-import { PACKAGES, VEHICLE_CATEGORIES } from '../data/pricing.data';
-import { SERVICES } from '../data/services.data';
 import { CONTACT, SHARE_IMAGE, SITE_URL, SOCIAL } from '../data/site.data';
-import { ServiceDetail } from '../models/service.model';
+import { Content } from '../i18n/content';
+import { HTML_LANG } from '../i18n/lang';
+import { Service } from '../models/service.model';
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const pad = (h: number) => `${String(h).padStart(2, '0')}:00`;
+const url = (path: string) => SITE_URL + path;
 
 /** The workshop itself. Every other entity points at it by @id. */
-export function businessSchema(): object {
-  const minPrice = Math.min(...PACKAGES.flatMap((p) => p.prices), 80);
-  const maxPrice = Math.max(...PACKAGES.flatMap((p) => p.prices));
+export function businessSchema(c: Content): object {
+  const prices = c.packages.flatMap((p) => p.prices);
+  const minPrice = Math.min(...prices, ...c.services.flatMap((s) => s.priceRange ?? []));
+  const maxPrice = Math.max(...prices);
   return {
     '@type': ['AutoRepair', 'LocalBusiness'],
     '@id': BUSINESS_ID,
     name: CONTACT.name,
-    description:
-      'Car and motorcycle detailing workshop in Carouge, Geneva: paint polishing, ceramic protection, interior and exterior detailing, upholstery and bodywork.',
-    url: SITE_URL + '/',
-    logo: `${SITE_URL}/favicon.svg`,
-    image: `${SITE_URL}${SHARE_IMAGE}`,
+    description: c.text.seo.business,
+    url: url(c.paths.home),
+    logo: url('/favicon.svg'),
+    image: url(SHARE_IMAGE),
     telephone: CONTACT.phone.replace(/\s/g, ''),
     email: CONTACT.email,
     foundingDate: CONTACT.founded,
     priceRange: `CHF ${minPrice}–${maxPrice}`,
     currenciesAccepted: 'CHF',
+    knowsLanguage: ['fr', 'en'],
     address: {
       '@type': 'PostalAddress',
       streetAddress: CONTACT.street,
@@ -52,22 +54,22 @@ export function businessSchema(): object {
       },
     ],
     areaServed: [
-      { '@type': 'City', name: 'Geneva' },
+      { '@type': 'City', name: c.text.canton },
       { '@type': 'City', name: 'Carouge' },
-      { '@type': 'AdministrativeArea', name: 'Canton of Geneva' },
+      { '@type': 'AdministrativeArea', name: c.text.seo.areaCanton },
     ],
     sameAs: [SOCIAL.instagram, SOCIAL.tiktok],
-    makesOffer: SERVICES.map((s) => ({
+    makesOffer: c.services.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.name, url: `${SITE_URL}/${s.slug}` },
+      itemOffered: { '@type': 'Service', name: s.name, url: url(s.path) },
     })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Detailing packages',
-      itemListElement: PACKAGES.flatMap((p) =>
-        VEHICLE_CATEGORIES.map((c, i) => ({
+      name: c.text.seo.catalog,
+      itemListElement: c.packages.flatMap((p) =>
+        c.categories.map((cat, i) => ({
           '@type': 'Offer',
-          name: `${p.name} (${c.label})`,
+          name: `${p.name} (${cat.label})`,
           price: p.prices[i],
           priceCurrency: 'CHF',
           itemOffered: { '@type': 'Service', name: p.name, description: p.items.join('; ') },
@@ -81,21 +83,24 @@ export function websiteSchema(): object {
   return {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
-    url: SITE_URL + '/',
+    url: url('/'),
     name: CONTACT.name,
-    inLanguage: 'en',
+    inLanguage: [HTML_LANG.fr, HTML_LANG.en],
     publisher: { '@id': BUSINESS_ID },
   };
 }
 
-export function webPageSchema(page: { path: string; title: string; description: string; type?: string }): object {
+export function webPageSchema(
+  c: Content,
+  page: { path: string; title: string; description: string; type?: string },
+): object {
   return {
     '@type': page.type ?? 'WebPage',
-    '@id': `${SITE_URL}${page.path}#webpage`,
-    url: SITE_URL + page.path,
+    '@id': `${url(page.path)}#webpage`,
+    url: url(page.path),
     name: page.title,
     description: page.description,
-    inLanguage: 'en',
+    inLanguage: HTML_LANG[c.lang],
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': BUSINESS_ID },
   };
@@ -108,22 +113,22 @@ export function breadcrumbSchema(trail: readonly { name: string; path: string }[
       '@type': 'ListItem',
       position: i + 1,
       name: t.name,
-      item: SITE_URL + t.path,
+      item: url(t.path),
     })),
   };
 }
 
-export function serviceSchema(s: ServiceDetail): object {
-  const price = s.priceTag?.value.match(/(\d+)\D+(\d+)/);
+export function serviceSchema(c: Content, s: Service): object {
+  const path = s.path;
   return {
     '@type': 'Service',
-    '@id': `${SITE_URL}/${s.slug}#service`,
+    '@id': `${url(path)}#service`,
     name: s.name,
     serviceType: s.name,
     description: s.intro,
-    url: `${SITE_URL}/${s.slug}`,
+    url: url(path),
     provider: { '@id': BUSINESS_ID },
-    areaServed: { '@type': 'City', name: 'Geneva' },
+    areaServed: { '@type': 'City', name: c.text.canton },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: s.stepsTitle,
@@ -132,17 +137,23 @@ export function serviceSchema(s: ServiceDetail): object {
         itemOffered: { '@type': 'Service', name: step.title, description: step.text },
       })),
     },
-    ...(price && {
-      offers: { '@type': 'AggregateOffer', priceCurrency: 'CHF', lowPrice: Number(price[1]), highPrice: Number(price[2]) },
+    ...(s.priceRange && {
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'CHF',
+        lowPrice: s.priceRange[0],
+        highPrice: s.priceRange[1],
+      },
     }),
   };
 }
 
-export function faqSchema(): object {
+export function faqSchema(c: Content): object {
   return {
     '@type': 'FAQPage',
-    '@id': `${SITE_URL}/#faq`,
-    mainEntity: FAQS.map((f) => ({
+    '@id': `${url(c.paths.home)}#faq`,
+    inLanguage: HTML_LANG[c.lang],
+    mainEntity: c.text.faq.items.map((f) => ({
       '@type': 'Question',
       name: f.question,
       acceptedAnswer: { '@type': 'Answer', text: f.answer },

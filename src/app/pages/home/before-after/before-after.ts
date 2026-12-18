@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { I18n } from '../../../core/i18n/i18n.service';
 import { MotionService } from '../../../core/services/motion.service';
 
 /**
@@ -10,14 +11,14 @@ import { MotionService } from '../../../core/services/motion.service';
 @Component({
   selector: 'app-before-after',
   template: `
-    <div class="ba" data-cursor="Drag" aria-label="Before and after: drag to compare" (pointermove)="follow($event)">
-      <img src="/img/after.webp" alt="The same car after detailing: deep, glossy red paint" class="aft" />
+    <div class="ba" [attr.data-cursor]="t.cursor.drag" [attr.aria-label]="t.beforeAfter.label" (pointermove)="follow($event)">
+      <img src="/img/after.webp" [alt]="t.beforeAfter.afterAlt" class="aft" />
       <div class="bef" [style.clip-path]="'inset(0 ' + (100 - split()) + '% 0 0)'">
-        <img src="/img/before.webp" alt="The car before detailing: dusty, dull paint" />
+        <img src="/img/before.webp" [alt]="t.beforeAfter.beforeAlt" />
       </div>
       <div class="handle" [style.left.%]="split()"><i></i><b>‹ ›</b></div>
-      <span class="tag l">Before</span><span class="tag r">After</span>
-      <input type="range" min="0" max="100" [value]="split()" aria-label="Before and after position"
+      <span class="tag l">{{ t.beforeAfter.before }}</span><span class="tag r">{{ t.beforeAfter.after }}</span>
+      <input type="range" min="0" max="100" [value]="split()" [attr.aria-label]="t.beforeAfter.range"
              (input)="split.set(+$any($event.target).value)" />
     </div>
   `,
@@ -25,6 +26,7 @@ import { MotionService } from '../../../core/services/motion.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BeforeAfter {
+  protected readonly t = inject(I18n).t();
   protected readonly split = signal(50);
 
   constructor() {

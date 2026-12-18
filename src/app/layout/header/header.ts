@@ -4,8 +4,9 @@ import {
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CONTACT, LANGUAGES, NAV_LINKS } from '../../core/data/site.data';
-import { SERVICES } from '../../core/data/services.data';
+import { CONTACT } from '../../core/data/site.data';
+import { I18n } from '../../core/i18n/i18n.service';
+import { LanguageLinks } from '../language-links/language-links';
 import { Logo } from '../logo/logo';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
@@ -13,16 +14,14 @@ import { ThemeToggle } from '../theme-toggle/theme-toggle';
 @Component({
   selector: 'app-header',
   templateUrl: './header.html',
-  imports: [RouterLink, RouterLinkActive, Logo, ThemeToggle],
+  imports: [RouterLink, RouterLinkActive, Logo, ThemeToggle, LanguageLinks],
   host: { '(document:keydown.escape)': 'closeAll()', '(window:scroll)': 'onScroll()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
   private readonly doc = inject(DOCUMENT);
-  protected readonly links = NAV_LINKS;
-  protected readonly services = SERVICES;
+  protected readonly i18n = inject(I18n);
   protected readonly contact = CONTACT;
-  protected readonly languages = LANGUAGES;
 
   protected readonly megaOpen = signal(false);
   protected readonly mobileOpen = signal(false);

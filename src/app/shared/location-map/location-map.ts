@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { CONTACT } from '../../core/data/site.data';
+import { SiteText } from '../../core/i18n/en/site';
+import { I18n } from '../../core/i18n/i18n.service';
 
 interface OpenState {
   readonly open: boolean;
   readonly text: string;
 }
 
-const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
 /** Whether the workshop is open right now, in its own time zone, and when that changes. */
-export function openState(now: Date): OpenState {
+export function openState(now: Date, text: SiteText['map']): OpenState {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: CONTACT.timeZone, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
   }).formatToParts(now);
@@ -20,15 +20,15 @@ export function openState(now: Date): OpenState {
   const isOpenDay = CONTACT.openDays.includes(day);
 
   if (isOpenDay && hour >= CONTACT.opensAt && hour < CONTACT.closesAt) {
-    return { open: true, text: `Open now · until ${CONTACT.closesAt}:00` };
+    return { open: true, text: text.openUntil(CONTACT.closesAt) };
   }
   if (isOpenDay && hour < CONTACT.opensAt) {
-    return { open: false, text: `Closed · opens today at ${CONTACT.opensAt}:00` };
+    return { open: false, text: text.opensToday(CONTACT.opensAt) };
   }
   let next = (day + 1) % 7;
   while (!CONTACT.openDays.includes(next)) next = (next + 1) % 7;
-  const when = next === (day + 1) % 7 ? 'tomorrow' : DAY_NAMES[next];
-  return { open: false, text: `Closed · opens ${when} at ${CONTACT.opensAt}:00` };
+  const when = next === (day + 1) % 7 ? text.tomorrow : text.days[next];
+  return { open: false, text: text.opensOn(when, CONTACT.opensAt) };
 }
 
 /**
@@ -42,7 +42,9 @@ export function openState(now: Date): OpenState {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LocationMap {
+  protected readonly t = inject(I18n).t();
   protected readonly contact = CONTACT;
+  protected readonly address = `${CONTACT.town}, ${this.t.canton}`;
   protected readonly embedUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(CONTACT.mapEmbedUrl);
   /** Only known in the browser: a prerendered "open now" would be stale. */
   protected readonly state = signal<OpenState | null>(null);
@@ -51,7 +53,7 @@ export class LocationMap {
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const update = () => this.state.set(openState(new Date()));
+      const update = () => this.state.set(openState(new Date(), this.t.map));
       update();
       const timer = setInterval(update, 60_000);
       destroyRef.onDestroy(() => clearInterval(timer));

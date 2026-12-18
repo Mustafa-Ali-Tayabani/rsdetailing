@@ -1,64 +1,65 @@
-<nav class="top" id="nav" aria-label="Main" [class.solid]="solid() || megaOpen()" [class.hide]="hidden() && !megaOpen()">
-  <a class="brand" routerLink="/" aria-label="RS Detailing home"><app-logo /></a>
+@let c = i18n.content();
+@let t = c.text;
+@let other = i18n.other();
+<nav class="top" id="nav" [attr.aria-label]="t.nav.label" [class.solid]="solid() || megaOpen()" [class.hide]="hidden() && !megaOpen()">
+  <a class="brand" [routerLink]="c.paths.home" [attr.aria-label]="t.nav.home"><app-logo /></a>
 
   <ul class="menu">
-    @for (link of links; track link.label; let i = $index) {
-      @if (i === 2) {
-        <li (mouseenter)="hoverMega(true)" (mouseleave)="hoverMega(false)">
-          <button type="button" aria-controls="mega" [attr.aria-expanded]="megaOpen()" (click)="clickMega()">
-            Our services
-            <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6" /></svg>
-          </button>
-        </li>
-      }
-      <li>
-        @if (link.fragment) {
-          <a routerLink="/" [fragment]="link.fragment">{{ link.label }}</a>
-        } @else {
-          <a [routerLink]="link.route" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">{{ link.label }}</a>
-        }
-      </li>
-    }
+    <li>
+      <a [routerLink]="c.paths.home" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">{{ t.nav.welcome }}</a>
+    </li>
+    <li><a [routerLink]="c.paths.home" fragment="atelier">{{ t.nav.workshop }}</a></li>
+    <li (mouseenter)="hoverMega(true)" (mouseleave)="hoverMega(false)">
+      <button type="button" aria-controls="mega" [attr.aria-expanded]="megaOpen()" (click)="clickMega()">
+        {{ t.nav.services }}
+        <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6" /></svg>
+      </button>
+    </li>
+    <li><a [routerLink]="c.paths.home" fragment="prix">{{ t.nav.prices }}</a></li>
+    <li><a [routerLink]="c.paths.home" fragment="avantages">{{ t.nav.advantages }}</a></li>
+    <li>
+      <a [routerLink]="c.paths.contact" routerLinkActive ariaCurrentWhenActive="page">{{ t.nav.contact }}</a>
+    </li>
   </ul>
 
-  <a class="lang" [href]="languages.fr" hreflang="fr">FR</a>
+  <a class="lang" [routerLink]="other.path" [attr.hreflang]="other.lang" [attr.lang]="other.lang" [attr.aria-label]="t.nav.otherLanguage">{{ other.lang.toUpperCase() }}</a>
   <app-theme-toggle />
-  <a class="btn red" [routerLink]="[]" fragment="contact" data-cursor="Book"><span>Make an appointment</span></a>
-  <button class="burger" type="button" aria-label="Open menu" aria-controls="mob" [attr.aria-expanded]="mobileOpen()" (click)="setMobile(true)"><i></i></button>
+  <a class="btn red" [routerLink]="[]" fragment="contact" [attr.data-cursor]="t.cursor.book"><span>{{ t.nav.book }}</span></a>
+  <button class="burger" type="button" [attr.aria-label]="t.nav.openMenu" aria-controls="mob" [attr.aria-expanded]="mobileOpen()" (click)="setMobile(true)"><i></i></button>
 </nav>
 
-<div class="mega" id="mega" aria-label="Our services" [class.open]="megaOpen()" (mouseenter)="hoverMega(true)" (mouseleave)="hoverMega(false)">
+<div class="mega" id="mega" [attr.aria-label]="t.nav.services" [class.open]="megaOpen()" (mouseenter)="hoverMega(true)" (mouseleave)="hoverMega(false)">
   <div class="mg">
     <div class="list">
-      @for (s of services; track s.slug; let i = $index) {
-        <a class="mi" [routerLink]="['/', s.slug]" [style.transition-delay.s]="0.05 + i * 0.04">
+      @for (s of c.services; track s.id; let i = $index) {
+        <a class="mi" [routerLink]="s.path" [style.transition-delay.s]="0.05 + i * 0.04">
           <img [src]="s.image" alt="" loading="lazy" />
           <span><b>{{ s.name }}</b><small>{{ s.menuBlurb }}</small></span>
         </a>
       }
     </div>
     <div class="side">
-      <span class="big">Packages from <em>CHF 250</em></span>
-      Pick your vehicle and see exactly what is included.
-      <a class="btn line" routerLink="/" fragment="prix"><span>Choose your shine</span></a>
-      <span>{{ contact.hoursShort }}<br /><a [href]="contact.phoneHref">{{ contact.phone }}</a></span>
+      <span class="big">{{ t.nav.packagesFrom }} <em>CHF 250</em></span>
+      {{ t.nav.megaLede }}
+      <a class="btn line" [routerLink]="c.paths.home" fragment="prix"><span>{{ t.nav.megaCta }}</span></a>
+      <span>{{ t.hours.short }}<br /><a [href]="contact.phoneHref">{{ contact.phone }}</a></span>
     </div>
   </div>
 </div>
 
-<div class="mob" id="mob" aria-label="Menu" [class.open]="mobileOpen()" (click)="closeMobileOnLink($event)">
-  <button class="x" type="button" aria-label="Close menu" (click)="setMobile(false)">×</button>
-  <a routerLink="/">Welcome</a>
-  <a routerLink="/" fragment="atelier">The workshop</a>
-  <a routerLink="/" fragment="service">Our services</a>
+<div class="mob" id="mob" [attr.aria-label]="t.nav.menu" [class.open]="mobileOpen()" (click)="closeMobileOnLink($event)">
+  <button class="x" type="button" [attr.aria-label]="t.nav.closeMenu" (click)="setMobile(false)">×</button>
+  <a [routerLink]="c.paths.home">{{ t.nav.welcome }}</a>
+  <a [routerLink]="c.paths.home" fragment="atelier">{{ t.nav.workshop }}</a>
+  <a [routerLink]="c.paths.home" fragment="service">{{ t.nav.services }}</a>
   <div class="sub">
-    @for (s of services; track s.slug) {
-      <a [routerLink]="['/', s.slug]">{{ s.name }}</a>
+    @for (s of c.services; track s.id) {
+      <a [routerLink]="s.path">{{ s.name }}</a>
     }
   </div>
-  <a routerLink="/" fragment="prix">Prices</a>
-  <a routerLink="/" fragment="avantages">Advantages</a>
-  <a routerLink="/contact">Contact</a>
-  <a class="btn red" [routerLink]="[]" fragment="contact"><span>Make an appointment</span></a>
-  <div class="lang-m"><a [href]="languages.en">English</a><a [href]="languages.fr">Français</a></div>
+  <a [routerLink]="c.paths.home" fragment="prix">{{ t.nav.prices }}</a>
+  <a [routerLink]="c.paths.home" fragment="avantages">{{ t.nav.advantages }}</a>
+  <a [routerLink]="c.paths.contact">{{ t.nav.contact }}</a>
+  <a class="btn red" [routerLink]="[]" fragment="contact"><span>{{ t.nav.book }}</span></a>
+  <div class="lang-m"><app-language-links /></div>
 </div>

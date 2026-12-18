@@ -3,8 +3,11 @@ export type Media =
   | { readonly kind: 'video'; readonly src: string; readonly poster: string }
   | { readonly kind: 'image'; readonly src: string };
 
+/** Stable identifier of a service, the same in every language. */
+export type ServiceId = 'polishing' | 'ceramic' | 'detailing' | 'lustrage' | 'upholstery' | 'motorcycle' | 'body';
+
 export interface ServiceStep {
-  /** SVG path data, drawn in a 34×34 viewBox with a stroke. */
+  /** SVG path data, drawn in a 34×34 viewBox with a stroke. See SERVICE_ICONS. */
   readonly icon: readonly string[];
   readonly optional: boolean;
   readonly title: string;
@@ -16,33 +19,40 @@ export interface ServiceBenefit {
   readonly text: string;
 }
 
-/** Everything a service page renders. */
-export interface ServiceDetail {
-  readonly slug: string;
-  readonly name: string;
-  /** The matching option in the contact form's "Interested in" list. */
-  readonly formOption: string;
-  readonly metaTitle: string;
-  readonly metaDescription: string;
-  readonly intro: string;
-  readonly heroMedia: Media;
-  readonly priceTag?: { readonly label: string; readonly value: string };
-  readonly stepsTitle: string;
-  readonly steps: readonly ServiceStep[];
-  readonly benefitsMedia: Media;
-  readonly benefits: readonly ServiceBenefit[];
-  readonly bookTitle: string;
-}
-
-/** The short form of a service used in menus and on the home page. */
-export interface ServiceSummary {
+/** The words of a service page, written once per language. */
+export interface ServiceText {
+  readonly id: ServiceId;
+  /** The page URL in this language: /polissage, /en/polishing, … */
   readonly slug: string;
   readonly name: string;
   /** One line under the name in the mega menu. */
   readonly menuBlurb: string;
   /** The longer line on the home page service card. */
   readonly cardBlurb: string;
-  readonly image: string;
   /** Short word for the scrolling marquee. */
   readonly marquee: string;
+  readonly metaTitle: string;
+  readonly metaDescription: string;
+  readonly intro: string;
+  readonly stepsTitle: string;
+  readonly steps: readonly ServiceStep[];
+  readonly benefits: readonly ServiceBenefit[];
+  readonly bookTitle: string;
 }
+
+/** Pictures and prices of a service, shared by every language. */
+export interface ServiceAssets {
+  /** Square picture for menus and cards. */
+  readonly image: string;
+  readonly heroMedia: Media;
+  readonly benefitsMedia: Media;
+  /** Shown as a price tag on the page, in CHF. */
+  readonly priceRange?: readonly [number, number];
+}
+
+/** Everything a service page, menu or card renders. */
+export type Service = ServiceText &
+  ServiceAssets & {
+    /** The page in its language: /polissage or /en/polishing. */
+    readonly path: string;
+  };

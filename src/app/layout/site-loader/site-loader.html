@@ -1,5 +1,5 @@
 @if (!loader.done()) {
-  <div id="ld" #root role="status" aria-label="Loading">
+  <div id="ld" #root role="status" [attr.aria-label]="i18n.t().loading">
     <div class="speed" aria-hidden="true">
       @for (line of speedLines; track $index) {
         <i [style.top.%]="line.top" [style.width.px]="line.width" [style.animation-duration.s]="line.duration"

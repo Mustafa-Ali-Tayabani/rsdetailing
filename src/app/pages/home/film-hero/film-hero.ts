@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { FILM_CHAPTERS } from '../../../core/data/home.data';
+import { I18n } from '../../../core/i18n/i18n.service';
 import { LoaderService } from '../../../core/services/loader.service';
 import { MotionService } from '../../../core/services/motion.service';
 
@@ -24,7 +24,8 @@ const METER_SPAN = 0.16;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilmHero {
-  protected readonly chapters = FILM_CHAPTERS;
+  protected readonly t = inject(I18n).t();
+  protected readonly chapters = inject(I18n).content().film;
   protected readonly chapter = signal(0);
 
   private readonly film = viewChild.required<ElementRef<HTMLElement>>('film');

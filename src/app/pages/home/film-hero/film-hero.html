@@ -1,7 +1,7 @@
 <header class="film" id="top" #film>
   <div class="stage">
     <video id="film" #video muted playsinline preload="auto"
-           aria-label="A red sports car arrives dirty at the RS Detailing studio, is washed, polished and coated, then leaves for the road, as you scroll"></video>
+           [attr.aria-label]="t.film.videoLabel"></video>
     <div class="vig"></div>
 
     @for (c of chapters; track c.step; let i = $index) {
@@ -15,14 +15,14 @@
         <p>{{ c.text }}</p>
         @if (i === 2) {
           <div class="meter">
-            <div class="row"><span>Micro-scratches removed</span><b #pct>0%</b></div>
+            <div class="row"><span>{{ t.film.meter }}</span><b #pct>0%</b></div>
             <div class="bar"><i #bar></i></div>
           </div>
         }
         @if (i === 0 || i === chapters.length - 1) {
           <div class="act">
-            <a class="btn red" [routerLink]="[]" fragment="contact" data-cursor="Book"><span>Make an appointment</span></a>
-            <a class="btn line" [routerLink]="[]" fragment="prix"><span>{{ i === 0 ? 'See packages' : 'See prices' }}</span></a>
+            <a class="btn red" [routerLink]="[]" fragment="contact" [attr.data-cursor]="t.cursor.book"><span>{{ t.nav.book }}</span></a>
+            <a class="btn line" [routerLink]="[]" fragment="prix"><span>{{ i === 0 ? t.common.seePackages : t.common.seePrices }}</span></a>
           </div>
         }
       </section>
@@ -33,6 +33,6 @@
         <li><button type="button" [class.on]="i === chapter()" (click)="jumpTo(i)">{{ c.railLabel }}<i></i></button></li>
       }
     </ul>
-    <div class="hint" #hint>Scroll<i></i></div>
+    <div class="hint" #hint>{{ t.film.scroll }}<i></i></div>
   </div>
 </header>

@@ -68,7 +68,8 @@
   font-weight: 600;
 }
 .phero h1 {
-  font-size: clamp(54px, 11vw, 170px);
+  /* Words never break, so the longest one (--word, in letters) must fit the width. */
+  font-size: min(clamp(54px, 11vw, 170px), calc((100vw - 220px) / (var(--word, 8) * 0.95)));
   text-transform: uppercase;
   line-height: 0.88;
 }

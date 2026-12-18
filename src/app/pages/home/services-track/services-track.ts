@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { gsap } from 'gsap';
-import { SERVICES } from '../../../core/data/services.data';
+import { I18n } from '../../../core/i18n/i18n.service';
 import { MotionService } from '../../../core/services/motion.service';
 
 /**
@@ -14,17 +14,17 @@ import { MotionService } from '../../../core/services/motion.service';
   template: `
     <section class="svc" id="service">
       <div class="head">
-        <div class="kicker"><i></i>Our services</div>
-        <h2>Discover our services</h2>
+        <div class="kicker"><i></i>{{ t.servicesTrack.kicker }}</div>
+        <h2>{{ t.servicesTrack.title }}</h2>
       </div>
       <div class="track" #track>
-        @for (s of services; track s.slug) {
+        @for (s of services; track s.id) {
           <article class="card">
             <div class="ci"><img [src]="s.image" alt="" loading="lazy" /></div>
             <div class="ct">
               <h3>{{ s.name }}</h3>
               <p>{{ s.cardBlurb }}</p>
-              <a class="more" [routerLink]="['/', s.slug]" data-cursor="Open">Learn more</a>
+              <a class="more" [routerLink]="s.path" [attr.data-cursor]="t.cursor.open">{{ t.common.learnMore }}</a>
             </div>
           </article>
         }
@@ -35,7 +35,9 @@ import { MotionService } from '../../../core/services/motion.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ServicesTrack {
-  protected readonly services = SERVICES;
+  private readonly c = inject(I18n).content();
+  protected readonly t = this.c.text;
+  protected readonly services = this.c.services;
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   private readonly progress = viewChild.required<ElementRef<HTMLElement>>('progress');
 

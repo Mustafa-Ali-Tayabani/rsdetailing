@@ -3,21 +3,21 @@
   <div class="bg"><app-media [media]="s.heroMedia" [eager]="true" /></div>
   <div class="in">
     <div class="crumb">
-      <a routerLink="/">Home</a> / <a routerLink="/" fragment="service">Our services</a> / <b>{{ s.name }}</b>
+      <a [routerLink]="c.paths.home">{{ t.common.home }}</a> / <a [routerLink]="c.paths.home" fragment="service">{{ t.nav.services }}</a> / <b>{{ s.name }}</b>
     </div>
-    <h1 #headline>
+    <h1 #headline [style.--word]="longestWord()">
       @for (word of headlineWords(); track $index) {
         <span class="wd">@for (ch of word; track $index) {<span class="ch">{{ ch }}</span>}</span>{{ ' ' }}
       }
     </h1>
     <p>{{ s.intro }}</p>
     <div class="act">
-      <a class="btn red" [routerLink]="[]" fragment="contact" data-cursor="Book"><span>Make an appointment</span></a>
-      <a class="btn line" routerLink="/" fragment="prix"><span>See packages</span></a>
+      <a class="btn red" [routerLink]="[]" fragment="contact" [attr.data-cursor]="t.cursor.book"><span>{{ t.nav.book }}</span></a>
+      <a class="btn line" [routerLink]="c.paths.home" fragment="prix"><span>{{ t.common.seePackages }}</span></a>
     </div>
   </div>
-  @if (s.priceTag; as price) {
-    <div class="price-tag"><small>{{ price.label }}</small><b>{{ price.value }}</b></div>
+  @if (s.priceRange; as price) {
+    <div class="price-tag"><small>{{ t.common.priceBetween }}</small><b>{{ price[0] }}.- / {{ price[1] }}.-</b></div>
   }
 </header>
 
@@ -34,7 +34,7 @@
             }
           </svg>
           @if (step.optional) {
-            <span class="opt">Optional</span>
+            <span class="opt">{{ t.common.optional }}</span>
           }
           <h3>{{ step.title }}</h3>
           <p>{{ step.text }}</p>
@@ -48,8 +48,8 @@
   <div class="wrap split">
     <div class="pic"><app-media [media]="s.benefitsMedia" [parallax]="true" /></div>
     <div>
-      <div class="kicker"><i></i>Benefits</div>
-      <h2 class="rv">Benefits</h2>
+      <div class="kicker"><i></i>{{ t.common.benefits }}</div>
+      <h2 class="rv">{{ t.common.benefits }}</h2>
       <div class="bens rv-group">
         @for (b of s.benefits; track b.title) {
           <div class="rv"><h3 class="h-plain"><b>{{ b.title }}</b></h3><p>{{ b.text }}</p></div>
@@ -60,10 +60,10 @@
 </section>
 
 @let n = next();
-<a class="nextsvc" [routerLink]="['/', n.slug]" data-cursor="Next">
+<a class="nextsvc" [routerLink]="n.path" [attr.data-cursor]="t.cursor.next">
   <img [src]="n.image" alt="" loading="lazy" />
-  <small>Next service</small>
+  <small>{{ t.common.nextService }}</small>
   <b>{{ n.name }}</b>
 </a>
 
-<app-contact-section [title]="s.bookTitle" [preselect]="s.formOption" />
+<app-contact-section [title]="s.bookTitle" [preselect]="s.name" />

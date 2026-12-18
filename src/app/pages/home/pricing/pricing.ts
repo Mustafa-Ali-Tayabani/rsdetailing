@@ -4,7 +4,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { gsap } from 'gsap';
-import { PACKAGES, VEHICLE_CATEGORIES } from '../../../core/data/pricing.data';
+import { I18n } from '../../../core/i18n/i18n.service';
 import { BookingService } from '../../../core/services/booking.service';
 import { MotionService } from '../../../core/services/motion.service';
 import { CountUp } from '../../../shared/count-up.directive';
@@ -20,16 +20,20 @@ const CATEGORY_KEY = 'rs-cat';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Pricing {
-  protected readonly categories = VEHICLE_CATEGORIES;
-  protected readonly packages = PACKAGES;
+  private readonly c = inject(I18n).content();
+  protected readonly t = this.c.text;
+  protected readonly categories = this.c.categories;
+  protected readonly packages = this.c.packages;
   protected readonly category = signal(0);
-  protected readonly level = signal(PACKAGES.length - 1);
+  protected readonly level = signal(this.packages.length - 1);
 
   protected readonly selected = computed(() => this.packages[this.level()]);
   protected readonly price = computed(() => this.selected().prices[this.category()]);
   protected readonly includes = computed(() => {
     const p = this.selected();
-    const lead = p.includesLower ? [{ key: `${p.name}-all`, text: `${p.includesLower}, plus:`, all: true, delay: 0 }] : [];
+    const lead = p.includesLower
+      ? [{ key: `${p.name}-all`, text: `${p.includesLower}, ${this.t.pricing.plus}`, all: true, delay: 0 }]
+      : [];
     return [...lead, ...p.items.map((text, j) => ({ key: `${p.name}-${j}`, text, all: false, delay: j * 0.05 }))];
   });
 
@@ -91,7 +95,7 @@ export class Pricing {
 
   protected book(): void {
     const p = this.selected();
-    const vehicle = this.categories[this.category()].label.split(',')[0].toLowerCase();
-    this.booking.request({ option: p.name, message: `I'm interested in ${p.name} for my ${vehicle}.` });
+    const vehicle = this.categories[this.category()].short;
+    this.booking.request({ option: p.name, message: this.t.pricing.bookMessage(p.name, vehicle) });
   }
 }

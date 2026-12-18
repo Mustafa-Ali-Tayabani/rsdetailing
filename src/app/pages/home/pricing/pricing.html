@@ -1,12 +1,12 @@
 <section class="band prices" id="prix">
   <div class="par"><img src="/img/plate.webp" alt="" loading="lazy" /></div>
   <div class="wrap">
-    <div class="kicker"><i></i>List of prices</div>
-    <h2 class="rv">Our packages</h2>
-    <p class="lede rv">Pick your vehicle and how far you want to go. The price and what is included update as you choose. Prices in Swiss francs.</p>
+    <div class="kicker"><i></i>{{ t.pricing.kicker }}</div>
+    <h2 class="rv">{{ t.pricing.title }}</h2>
+    <p class="lede rv">{{ t.pricing.lede }}</p>
 
-    <div class="cfg-step"><span class="sn">1</span>Your vehicle</div>
-    <div class="vehs" role="radiogroup" aria-label="Vehicle category" (keydown)="onArrow($event, 'category')">
+    <div class="cfg-step"><span class="sn">1</span>{{ t.pricing.vehicleStep }}</div>
+    <div class="vehs" role="radiogroup" [attr.aria-label]="t.pricing.vehicleGroup" (keydown)="onArrow($event, 'category')">
       @for (c of categories; track c.label; let k = $index) {
         <button type="button" class="veh" role="radio" [attr.aria-checked]="k === category()"
                 [attr.tabindex]="k === category() ? 0 : -1" (click)="category.set(k)">
@@ -20,12 +20,12 @@
       }
     </div>
 
-    <div class="cfg-step"><span class="sn">2</span>Your package</div>
-    <div class="lvls" role="radiogroup" aria-label="Package" (keydown)="onArrow($event, 'level')">
+    <div class="cfg-step"><span class="sn">2</span>{{ t.pricing.packageStep }}</div>
+    <div class="lvls" role="radiogroup" [attr.aria-label]="t.pricing.packageGroup" (keydown)="onArrow($event, 'level')">
       @for (p of packages; track p.name; let k = $index) {
         <button type="button" class="lvl" role="radio" [attr.aria-checked]="k === level()"
                 [attr.tabindex]="k === level() ? 0 : -1" (click)="level.set(k)" (pointermove)="glow($event)">
-          <span class="pick">Selected</span>
+          <span class="pick">{{ t.pricing.selected }}</span>
           <div class="lv">
             @for (j of [0, 1, 2]; track j) {
               <i [class.f]="j <= k"></i>
@@ -57,10 +57,10 @@
             <li [class]="item.all ? 'all' : 'nw'" [style.animation-delay.s]="item.delay">{{ item.text }}</li>
           }
         </ul>
-        <a class="btn red" [routerLink]="[]" fragment="contact" data-cursor="Book" (click)="book()">
-          <span>Book {{ selected().name }}</span>
+        <a class="btn red" [routerLink]="[]" fragment="contact" [attr.data-cursor]="t.cursor.book" (click)="book()">
+          <span>{{ t.pricing.book(selected().name) }}</span>
         </a>
-        <p class="note">*Minimum durability of the ceramic coating. Ask the workshop for conditions.</p>
+        <p class="note">{{ t.pricing.note }}</p>
       </div>
     </div>
   </div>

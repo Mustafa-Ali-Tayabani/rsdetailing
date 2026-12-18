@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CONTACT } from '../../core/data/site.data';
-import { FORM_OPTIONS } from '../../core/data/home.data';
+import { I18n } from '../../core/i18n/i18n.service';
 import { BookingService } from '../../core/services/booking.service';
 
 /**
@@ -15,21 +15,25 @@ import { BookingService } from '../../core/services/booking.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactSection {
-  readonly kicker = input('Contact');
-  readonly title = input('Make an appointment');
-  readonly lede = input('Tell us about your vehicle and what you would like done. We will come back to you with a quote.');
-  /** Pre-selects an option in "Interested in", e.g. on a service page. */
-  readonly preselect = input<string>(FORM_OPTIONS[0]);
-
+  private readonly c = inject(I18n).content();
+  protected readonly t = this.c.text;
   protected readonly contact = CONTACT;
-  protected readonly options = FORM_OPTIONS;
+  protected readonly options = this.c.formOptions;
+
+  /** Each defaults to the standard wording; pass an empty lede to hide it. */
+  readonly kicker = input<string>();
+  readonly title = input<string>();
+  readonly lede = input<string>();
+  /** Pre-selects an option in "Interested in", e.g. a service name on its page. */
+  readonly preselect = input<string>(this.options[0]);
+
   protected readonly status = signal('');
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', Validators.required],
     email: ['', [Validators.required, Validators.pattern(/^\S+@\S+\.\S+$/)]],
     vehicle: [''],
-    package: [FORM_OPTIONS[0]],
+    package: [this.options[0]],
     message: [''],
   });
 
@@ -49,12 +53,10 @@ export class ContactSection {
     const { name, email } = this.form.controls;
     if (name.invalid || email.invalid) {
       this.form.markAllAsTouched();
-      this.status.set('Add your name and a valid e-mail so we can reply.');
+      this.status.set(this.t.contactSection.invalid);
       return;
     }
     // No backend yet: point people to the phone and e-mail instead of pretending it was sent.
-    this.status.set(
-      `Thanks, ${name.value.trim()}. This preview does not send requests yet: call ${this.contact.phone} or write to ${this.contact.email}.`,
-    );
+    this.status.set(this.t.contactSection.notSent(name.value.trim(), this.contact.phone, this.contact.email));
   }
 }
