@@ -169,6 +169,41 @@
   color: #111;
   border-color: #ccc;
 }
+[data-theme='light'] .chip {
+  background: #fff;
+  border-color: #ccc;
+  color: #444;
+}
+[data-theme='light'] .chip:hover,
+[data-theme='light'] .chip[aria-checked='true'],
+[data-theme='light'] .chip[aria-pressed='true'] {
+  color: #111;
+}
+[data-theme='light'] .chip[aria-checked='true'],
+[data-theme='light'] .chip[aria-pressed='true'] {
+  background: #fff4f4;
+  border-color: var(--red);
+}
+[data-theme='light'] .bk-sum {
+  background: #fff;
+}
+[data-theme='light'] .bk-prog li.done button,
+[data-theme='light'] .bk-prog li.on button {
+  color: #111;
+}
+[data-theme='light'] .bk-prog button {
+  border-bottom-color: #ddd;
+}
+[data-theme='light'] .bk-prog .sn {
+  background: #ccc;
+}
+[data-theme='light'] .bk-prog li.done .sn,
+[data-theme='light'] .bk-prog li.on .sn {
+  background: var(--red);
+}
+[data-theme='light'] .bk-warn {
+  color: #a36200;
+}
 [data-theme='light'] .alist .it {
   opacity: 0.3;
 }

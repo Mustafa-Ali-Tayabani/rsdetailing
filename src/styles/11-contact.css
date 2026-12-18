@@ -103,6 +103,248 @@ form .btn {
   font-size: 15px;
   color: var(--mute);
 }
+/* Booking form: a four-step wizard beside a live summary of the request. */
+.contact {
+  align-items: start;
+}
+.info {
+  position: sticky;
+  top: 100px;
+}
+.bk {
+  gap: 20px;
+  min-height: 420px;
+  align-content: start;
+}
+.bk input,
+.bk textarea {
+  min-height: 44px;
+  padding: 10px 12px;
+}
+.bk textarea {
+  min-height: 84px;
+}
+.bk-prog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.bk-prog button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 2px solid #333;
+  background: none;
+  color: var(--mute);
+  font:
+    600 14px Archivo,
+    sans-serif;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.bk-prog .sn {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  color: #fff;
+  background: #333;
+  transition: background 0.3s;
+}
+.bk-prog li.done button,
+.bk-prog li.on button {
+  color: #fff;
+  border-bottom-color: var(--red);
+}
+.bk-prog li.done .sn,
+.bk-prog li.on .sn {
+  background: var(--red);
+}
+.bk-prog-l {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bk fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+}
+.bk-step {
+  animation: bk-in 0.35s ease-out;
+}
+.bk label small,
+.bk-hint {
+  color: var(--mute);
+  font-weight: 400;
+}
+.bk-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.bk-warn {
+  color: #f0b429;
+}
+.bk-group-label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: -6px;
+}
+.bk-vehs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.bk-vehs .veh {
+  min-height: 60px;
+  padding: 10px 14px;
+  gap: 12px;
+  font-size: 14px;
+}
+.bk-vehs .veh svg {
+  width: 64px;
+  height: 28px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  border: 1px solid #333;
+  background: #000;
+  color: #bbb;
+  padding: 9px 14px;
+  font:
+    500 14px Archivo,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    color 0.25s;
+}
+.chip:hover {
+  border-color: #777;
+  color: #fff;
+}
+.chip[aria-checked='true'],
+.chip[aria-pressed='true'] {
+  border-color: var(--red);
+  background: rgba(212, 17, 30, 0.14);
+  color: #fff;
+}
+.chip[aria-pressed='true']::before {
+  content: '✓ ';
+  color: var(--red);
+}
+.bk-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+.bk-nav .btn {
+  justify-self: auto;
+}
+/* The summary under the contact details. */
+.bk-sum {
+  margin-top: 30px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: grid;
+  gap: 10px;
+}
+.bk-sum-h {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.bk-sum-r {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 15px;
+  animation: bk-in 0.3s ease-out;
+}
+.bk-sum-r span {
+  color: var(--mute);
+}
+.bk-sum-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+.bk-est {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--red);
+  background: rgba(212, 17, 30, 0.07);
+  animation: bk-in 0.35s ease-out;
+}
+.bk-est span {
+  font-size: 13px;
+  color: var(--mute);
+}
+.bk-est b {
+  font:
+    italic 800 22px Archivo,
+    sans-serif;
+  font-stretch: 125%;
+}
+.bk-est small {
+  color: var(--mute);
+  font-size: 12px;
+}
+@keyframes bk-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 820px) {
+  .info {
+    position: static;
+  }
+  .bk {
+    min-height: 0;
+  }
+  /* Nothing picked yet: keep the form close to the contact details. */
+  .bk-sum:has(.bk-sum-empty) {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .bk-vehs {
+    grid-template-columns: 1fr;
+  }
+  .bk-prog-l {
+    display: none;
+  }
+  .bk-prog li.on .bk-prog-l {
+    display: inline;
+  }
+  .bk-prog {
+    grid-template-columns: repeat(4, auto);
+  }
+}
 @media (max-width: 820px) {
   .contact {
     grid-template-columns: 1fr;

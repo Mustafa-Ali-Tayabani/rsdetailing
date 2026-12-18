@@ -1,4 +1,3 @@
-@let cs = t.contactSection;
 <section class="band" id="contact">
   <div class="wrap contact">
     <div class="info rv">
@@ -9,37 +8,231 @@
       }
       <dl>
         <dt>{{ cs.workshop }}</dt>
-        <dd><a [href]="contact.mapsUrl">{{ contact.street }}<br />{{ contact.town }}, {{ t.canton }}</a></dd>
+        <dd>
+          <a [href]="contact.mapsUrl"
+            >{{ contact.street }}<br />{{ contact.town }}, {{ t.canton }}</a
+          >
+        </dd>
         <dt>{{ cs.phone }}</dt>
         <dd>
           <a [href]="contact.phoneHref">{{ contact.phone }}</a><br />
           <a [href]="contact.landlineHref">{{ contact.landline }}</a>
         </dd>
         <dt>{{ cs.email }}</dt>
-        <dd><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></dd>
+        <dd>
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        </dd>
         <dt>{{ cs.hours }}</dt>
         <dd>{{ t.hours.short }}<br />{{ t.hours.weekendClosed }}</dd>
       </dl>
+
+      <!-- What has been picked so far, with the indicative price. -->
+      <aside class="bk-sum" aria-live="polite">
+        <div class="bk-sum-h">{{ cs.summary }}</div>
+        @for (r of summary(); track r.label) {
+          <div class="bk-sum-r">
+            <span>{{ r.label }}</span
+            ><b>{{ r.value }}</b>
+          </div>
+        } @empty {
+          <p class="bk-sum-empty">{{ cs.summaryEmpty }}</p>
+        }
+        @if (estimate(); as est) {
+          <div class="bk-est">
+            <span>{{ cs.estimate }}</span>
+            <b>
+              {{ est.parts.join(' + ') }}
+              @if (est.unpriced) {
+                {{ est.parts.length ? ' + ' : '' }}{{ cs.onQuote }}
+              }
+            </b>
+            <small>{{ cs.estimateNote }}</small>
+          </div>
+        }
+      </aside>
     </div>
 
-    <form class="rsform rv" novalidate [formGroup]="form" (ngSubmit)="submit()">
-      <div class="two">
-        <label>{{ cs.name }}<input formControlName="name" autocomplete="name" required /></label>
-        <label>{{ cs.email }}<input formControlName="email" type="email" autocomplete="email" required /></label>
-      </div>
-      <div class="two">
-        <label>{{ cs.vehicle }}<input formControlName="vehicle" [placeholder]="cs.vehiclePlaceholder" /></label>
-        <label>
-          {{ cs.interested }}
-          <select formControlName="package">
-            @for (o of options; track o) {
-              <option [value]="o">{{ o }}</option>
+    <form class="rsform bk rv" novalidate [formGroup]="form" (ngSubmit)="submit()">
+      <ol class="bk-prog">
+        @for (label of cs.stepsShort; track label; let i = $index) {
+          <li [class.done]="i < step()" [class.on]="i === step()">
+            <button
+              type="button"
+              [attr.aria-current]="i === step() ? 'step' : null"
+              (click)="goTo(i)"
+            >
+              <span class="sn">{{ i + 1 }}</span><span class="bk-prog-l">{{ label }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+
+      @switch (step()) {
+        @case (0) {
+          <fieldset class="bk-step">
+            <legend class="sr-only">{{ cs.stepVehicle }}</legend>
+            <div
+              class="bk-vehs"
+              role="radiogroup"
+              [attr.aria-label]="cs.stepVehicle"
+              (keydown)="onArrow($event, vehicles.length, category(), category.set)"
+            >
+              @for (v of vehicles; track v.label; let i = $index) {
+                <button
+                  type="button"
+                  class="veh"
+                  role="radio"
+                  [attr.aria-checked]="category() === i"
+                  [attr.tabindex]="category() === i || (category() === null && i === 0) ? 0 : -1"
+                  (click)="pickVehicle(i)"
+                >
+                  <svg
+                    viewBox="0 0 92 40"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path [attr.d]="v.silhouette" />
+                    <circle [attr.cx]="v.wheels[0]" cy="31" r="6" fill="#000" />
+                    <circle [attr.cx]="v.wheels[1]" cy="31" r="6" fill="#000" />
+                  </svg>
+                  <span>{{ v.label }}</span>
+                </button>
+              }
+            </div>
+            <label>
+              <span
+                >{{ cs.model }} <small>({{ cs.optional }})</small></span
+              >
+              <input
+                formControlName="model"
+                [placeholder]="cs.vehiclePlaceholder"
+                autocomplete="off"
+              />
+            </label>
+          </fieldset>
+        }
+        @case (1) {
+          <fieldset class="bk-step">
+            <legend class="sr-only">{{ cs.stepServices }}</legend>
+            <p class="bk-hint">{{ cs.servicesHint }}</p>
+            <div class="bk-group-label" id="bk-pk">{{ cs.packages }}</div>
+            <div
+              class="chips"
+              role="radiogroup"
+              aria-labelledby="bk-pk"
+              (keydown)="onArrow($event, packages.length, packageIndex(), packageIndex.set)"
+            >
+              @for (p of packages; track p.name; let i = $index) {
+                <button
+                  type="button"
+                  class="chip"
+                  role="radio"
+                  [attr.aria-checked]="packageIndex() === i"
+                  [attr.tabindex]="
+                    packageIndex() === i || (packageIndex() === null && i === 0) ? 0 : -1
+                  "
+                  (click)="pickPackage(i)"
+                >
+                  {{ p.name }}
+                </button>
+              }
+            </div>
+            <div class="bk-group-label" id="bk-sv">{{ cs.services }}</div>
+            <div class="chips" role="group" aria-labelledby="bk-sv">
+              @for (s of services; track s.id) {
+                <button
+                  type="button"
+                  class="chip"
+                  [attr.aria-pressed]="serviceIds().has(s.id)"
+                  (click)="toggleService(s.id)"
+                >
+                  {{ s.name }}
+                </button>
+              }
+            </div>
+          </fieldset>
+        }
+        @case (2) {
+          <fieldset class="bk-step">
+            <legend class="sr-only">{{ cs.stepWhen }}</legend>
+            <label>
+              <span
+                >{{ cs.date }} <small>({{ cs.optional }})</small></span
+              >
+              <input type="date" formControlName="date" [min]="today" />
+            </label>
+            @if (weekend()) {
+              <p class="bk-hint bk-warn" role="status">{{ cs.weekendNote }}</p>
             }
-          </select>
-        </label>
+            <div class="bk-group-label" id="bk-slot">{{ cs.slot }}</div>
+            <div
+              class="chips"
+              role="radiogroup"
+              aria-labelledby="bk-slot"
+              (keydown)="onArrow($event, cs.slots.length, slot(), slot.set)"
+            >
+              @for (label of cs.slots; track label; let i = $index) {
+                <button
+                  type="button"
+                  class="chip"
+                  role="radio"
+                  [attr.aria-checked]="slot() === i"
+                  [attr.tabindex]="slot() === i ? 0 : -1"
+                  (click)="slot.set(i)"
+                >
+                  {{ label }}
+                </button>
+              }
+            </div>
+          </fieldset>
+        }
+        @case (3) {
+          <fieldset class="bk-step">
+            <legend class="sr-only">{{ cs.stepYou }}</legend>
+            <div class="two">
+              <label
+                >{{ cs.name }}<input formControlName="name" autocomplete="name" required
+              /></label>
+              <label
+                >{{ cs.email
+                }}<input formControlName="email" type="email" autocomplete="email" required
+              /></label>
+            </div>
+            <label>
+              <span
+                >{{ cs.phone }} <small>({{ cs.optional }})</small></span
+              >
+              <input formControlName="phone" type="tel" autocomplete="tel" />
+            </label>
+            <label>
+              <span
+                >{{ cs.message }} <small>({{ cs.optional }})</small></span
+              >
+              <textarea formControlName="message" rows="3"></textarea>
+            </label>
+          </fieldset>
+        }
+      }
+
+      <div class="bk-nav">
+        @if (step() > 0) {
+          <button type="button" class="btn line" (click)="goTo(step() - 1)">
+            <span>{{ cs.back }}</span>
+          </button>
+        }
+        @if (step() < lastStep) {
+          <button type="submit" class="btn red">
+            <span>{{ cs.next }}</span>
+          </button>
+        } @else {
+          <button type="submit" class="btn red" [attr.data-cursor]="t.cursor.send">
+            <span>{{ cs.send }}</span>
+          </button>
+        }
       </div>
-      <label>{{ cs.message }}<textarea formControlName="message"></textarea></label>
-      <button class="btn red" type="submit" [attr.data-cursor]="t.cursor.send"><span>{{ cs.send }}</span></button>
       <p class="ok" role="status">{{ status() }}</p>
     </form>
   </div>

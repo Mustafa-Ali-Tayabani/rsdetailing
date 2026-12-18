@@ -84,11 +84,21 @@
 .faq-list summary i::after {
   transform: rotate(90deg);
 }
-.faq-list details[open] summary i::after {
+.faq-list details[open]:not(.closing) summary i::after {
   transform: rotate(0);
 }
+.faq-list summary i::before,
+.faq-list summary i::after {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* The answer's box is what slides. The gap below the text is padding on the text, not
+   margin or padding on the box, so the box measures true and can close to zero. */
+.faq-a {
+  overflow: hidden;
+}
 .faq-list details p {
-  margin: 0 0 24px;
+  margin: 0;
+  padding-bottom: 24px;
   max-width: 62ch;
   color: var(--mute);
   line-height: 1.65;

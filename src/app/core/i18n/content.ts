@@ -28,8 +28,6 @@ export interface Content {
   })[];
   readonly reels: readonly { car: string; slug: string; work: string }[];
   readonly posts: readonly { url: string; image: string; caption: string }[];
-  /** Options in the contact form's "Interested in" list. */
-  readonly formOptions: readonly string[];
   /** Site paths in this language. */
   readonly paths: { readonly home: string; readonly contact: string };
 }
@@ -58,11 +56,6 @@ function build(lang: Lang, text: SiteText): Content {
     features: text.welcome.features.map((f, i) => ({ ...f, icon: WELCOME_ICONS[i] })),
     reels: REELS.map((r, i) => ({ ...r, work: text.work.reels[i] })),
     posts: INSTAGRAM_POSTS.map((p, i) => ({ ...p, caption: text.work.posts[i] })),
-    formOptions: [
-      text.contactSection.notSure,
-      ...packages.map((p) => p.name),
-      ...services.map((s) => s.name),
-    ],
     paths: { home: localePath(lang, '/'), contact: localePath(lang, '/contact') },
   };
 }

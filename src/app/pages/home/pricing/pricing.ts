@@ -1,5 +1,14 @@
 import {
-  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, PLATFORM_ID, afterNextRender, computed, effect, inject, signal,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  PLATFORM_ID,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -32,9 +41,19 @@ export class Pricing {
   protected readonly includes = computed(() => {
     const p = this.selected();
     const lead = p.includesLower
-      ? [{ key: `${p.name}-all`, text: `${p.includesLower}, ${this.t.pricing.plus}`, all: true, delay: 0 }]
+      ? [
+          {
+            key: `${p.name}-all`,
+            text: `${p.includesLower}, ${this.t.pricing.plus}`,
+            all: true,
+            delay: 0,
+          },
+        ]
       : [];
-    return [...lead, ...p.items.map((text, j) => ({ key: `${p.name}-${j}`, text, all: false, delay: j * 0.05 }))];
+    return [
+      ...lead,
+      ...p.items.map((text, j) => ({ key: `${p.name}-${j}`, text, all: false, delay: j * 0.05 })),
+    ];
   });
 
   private readonly booking = inject(BookingService);
@@ -46,10 +65,16 @@ export class Pricing {
       try {
         const saved = Number(localStorage.getItem(CATEGORY_KEY));
         if (saved >= 0 && saved < this.categories.length) this.category.set(saved);
-      } catch { /* storage blocked */ }
+      } catch {
+        /* storage blocked */
+      }
       effect(() => {
         const c = this.category();
-        try { localStorage.setItem(CATEGORY_KEY, String(c)); } catch { /* storage blocked */ }
+        try {
+          localStorage.setItem(CATEGORY_KEY, String(c));
+        } catch {
+          /* storage blocked */
+        }
       });
     }
 
@@ -60,11 +85,20 @@ export class Pricing {
       if (motion.reduce) return;
       const ctx = motion.context(host, () => {
         gsap.from('.lvl', {
-          y: 50, opacity: 0, stagger: 0.12, duration: 0.9, ease: 'power3.out', clearProps: 'transform',
+          y: 50,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 0.9,
+          ease: 'power3.out',
+          clearProps: 'transform',
           scrollTrigger: { trigger: '.lvls', start: 'top 85%' },
         });
         gsap.from('.veh', {
-          x: -60, opacity: 0, stagger: 0.1, duration: 0.9, ease: 'power3.out',
+          x: -60,
+          opacity: 0,
+          stagger: 0.1,
+          duration: 0.9,
+          ease: 'power3.out',
           scrollTrigger: { trigger: '.vehs', start: 'top 88%' },
         });
       });
@@ -82,7 +116,9 @@ export class Pricing {
     sig.set((sig() + step + count) % count);
     // Move focus to the newly checked button once it has re-rendered.
     const container = e.currentTarget as HTMLElement;
-    requestAnimationFrame(() => container.querySelector<HTMLElement>('[aria-checked="true"]')?.focus());
+    requestAnimationFrame(() =>
+      container.querySelector<HTMLElement>('[aria-checked="true"]')?.focus(),
+    );
   }
 
   /** Card highlight that follows the pointer. */
@@ -96,6 +132,10 @@ export class Pricing {
   protected book(): void {
     const p = this.selected();
     const vehicle = this.categories[this.category()].short;
-    this.booking.request({ option: p.name, message: this.t.pricing.bookMessage(p.name, vehicle) });
+    this.booking.request({
+      category: this.category(),
+      packageName: p.name,
+      message: this.t.pricing.bookMessage(p.name, vehicle),
+    });
   }
 }

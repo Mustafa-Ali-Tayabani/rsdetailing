@@ -243,8 +243,6 @@ export const SITE_EN = {
     next: 'Next',
     reelsLabel: 'Recent work videos',
     sound: 'Sound',
-    mute: 'Mute',
-    toggleSound: 'Toggle sound',
     follow: 'Follow on Instagram',
     /** What was done in each reel, same order as REELS. */
     reels: [
@@ -336,17 +334,39 @@ export const SITE_EN = {
     phone: 'Phone',
     email: 'E-mail',
     hours: 'Hours',
+    stepsShort: ['Vehicle', 'Services', 'Date', 'Details'],
+    next: 'Next',
+    back: 'Back',
+    summary: 'Your request',
+    summaryEmpty: 'Your choices appear here as you fill in the form.',
+    stepVehicle: 'Your vehicle',
+    motorcycle: 'Motorcycle',
+    stepServices: 'What would you like?',
+    servicesHint: 'A package, extra services, or both. Not sure? Skip this step.',
+    packages: 'Packages',
+    services: 'Services',
+    stepWhen: 'When suits you?',
+    date: 'Preferred day',
+    weekendNote: 'We are closed at weekends: we will suggest the nearest weekday.',
+    slot: 'Time of day',
+    slots: ['Any time', 'Morning', 'Afternoon'],
+    stepYou: 'Your details',
     name: 'Name',
-    vehicle: 'Vehicle',
+    model: 'Make and model',
     vehiclePlaceholder: 'e.g. Porsche 911 Carrera 4S',
-    interested: 'Interested in',
-    notSure: 'Not sure yet',
+    optional: 'optional',
     message: 'Message',
-    send: 'Send',
+    estimate: 'Indicative price',
+    onQuote: 'On quote',
+    estimateNote:
+      'From our price list. We confirm the price with a quote once we have seen your vehicle.',
+    send: 'Send request',
     invalid: 'Add your name and a valid e-mail so we can reply.',
-    /** No backend yet: point people to the phone and e-mail instead of pretending it was sent. */
-    notSent: (name: string, phone: string, email: string) =>
-      `Thanks, ${name}. This preview does not send requests yet: call ${phone} or write to ${email}.`,
+    /** There is no server: the request is handed to the visitor's e-mail app, addressed to the workshop. */
+    mailOpened: (phone: string, email: string) =>
+      `Your e-mail app has opened with your request: just press send. If nothing opened, call ${phone} or write to ${email}.`,
+    mailSubject: (name: string) => `Appointment request from ${name}`,
+    mailIntro: 'Hello RS Detailing, I would like to make an appointment.',
   },
 
   map: {

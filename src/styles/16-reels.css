@@ -71,6 +71,23 @@
   background: rgba(0, 0, 0, 0.45);
   color: #fff;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.reel .snd svg {
+  width: 18px;
+  height: 18px;
+}
+/* Speaker crossed out while muted, with sound waves once the sound is on. */
+.reel .snd .snd-on,
+.reel .snd[aria-pressed='true'] .snd-off {
+  display: none;
+}
+.reel .snd[aria-pressed='true'] .snd-on {
+  display: inline;
+}
+.reel .snd[aria-pressed='true'] {
+  background: var(--red, #d6111e);
+  border-color: transparent;
 }

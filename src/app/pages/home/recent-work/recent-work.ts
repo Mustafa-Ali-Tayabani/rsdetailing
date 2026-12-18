@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { gsap } from 'gsap';
 import { SOCIAL } from '../../../core/data/site.data';
 import { I18n } from '../../../core/i18n/i18n.service';
@@ -24,13 +32,47 @@ import { AutoplayVideo } from '../../../shared/autoplay-video.directive';
           </div>
         </div>
 
-        <div class="reels" #rail tabindex="0" [attr.aria-label]="t.work.reelsLabel"
-             (keydown.arrowright)="step(1)" (keydown.arrowleft)="step(-1)">
+        <div
+          class="reels"
+          #rail
+          tabindex="0"
+          [attr.aria-label]="t.work.reelsLabel"
+          (keydown.arrowright)="step(1)"
+          (keydown.arrowleft)="step(-1)"
+        >
           @for (r of reels; track r.slug) {
             <article class="reel">
-              <video #v [appAutoplay]="'/v/' + r.slug + '.mp4'" [poster]="'/v/' + r.slug + '.webp'" [attr.aria-label]="r.car + ', ' + r.work"></video>
-              <button class="snd" type="button" [attr.aria-label]="t.work.toggleSound" (click)="toggleSound(v, $event)">{{ t.work.sound }}</button>
-              <div class="cap"><span>{{ r.work }}</span><b>{{ r.car }}</b></div>
+              <video
+                #v
+                [appAutoplay]="'/v/' + r.slug + '.mp4'"
+                [poster]="'/v/' + r.slug + '.webp'"
+                [attr.aria-label]="r.car + ', ' + r.work"
+              ></video>
+              <button
+                class="snd"
+                type="button"
+                [attr.aria-label]="t.work.sound"
+                aria-pressed="false"
+                (click)="toggleSound(v, $event)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+                  <path class="snd-off" d="M17 9l5 6M22 9l-5 6" />
+                  <path class="snd-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+                </svg>
+              </button>
+              <div class="cap">
+                <span>{{ r.work }}</span
+                ><b>{{ r.car }}</b>
+              </div>
             </article>
           }
         </div>
@@ -44,8 +86,12 @@ import { AutoplayVideo } from '../../../shared/autoplay-video.directive';
         </div>
 
         <div class="work-act">
-          <a class="btn red" [href]="social.instagram"><span>{{ t.work.follow }}</span></a>
-          <a class="btn line" [href]="social.tiktok"><span>TikTok {{ social.tiktokHandle }}</span></a>
+          <a class="btn red" [href]="social.instagram"
+            ><span>{{ t.work.follow }}</span></a
+          >
+          <a class="btn line" [href]="social.tiktok"
+            ><span>TikTok {{ social.tiktokHandle }}</span></a
+          >
         </div>
       </div>
     </section>
@@ -67,8 +113,22 @@ export class RecentWork {
     afterNextRender(() => {
       if (motion.reduce) return;
       const ctx = motion.context(host, () => {
-        gsap.from('.reel', { x: 140, opacity: 0, stagger: 0.09, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.reels', start: 'top 85%' } });
-        gsap.from('.igp', { y: 60, opacity: 0, stagger: 0.05, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.iggrid', start: 'top 88%' } });
+        gsap.from('.reel', {
+          x: 140,
+          opacity: 0,
+          stagger: 0.09,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.reels', start: 'top 85%' },
+        });
+        gsap.from('.igp', {
+          y: 60,
+          opacity: 0,
+          stagger: 0.05,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.iggrid', start: 'top 88%' },
+        });
       });
       destroyRef.onDestroy(() => ctx?.revert());
     });
@@ -82,7 +142,7 @@ export class RecentWork {
 
   protected toggleSound(video: HTMLVideoElement, e: Event): void {
     video.muted = !video.muted;
-    (e.currentTarget as HTMLElement).textContent = video.muted ? this.t.work.sound : this.t.work.mute;
+    (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(!video.muted));
     if (!video.muted) video.play().catch(() => {});
   }
 }
