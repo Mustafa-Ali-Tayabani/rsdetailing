@@ -362,7 +362,9 @@ export const SITE_EN = {
       'From our price list. We confirm the price with a quote once we have seen your vehicle.',
     send: 'Send request',
     invalid: 'Add your name and a valid e-mail so we can reply.',
-    /** There is no server: the request is handed to the visitor's e-mail app, addressed to the workshop. */
+    sending: 'Sending your request…',
+    sent: 'Thank you! Your request has been sent. We will get back to you shortly, usually within one working day.',
+    /** Fallback when the site cannot send: the request is handed to the visitor's e-mail app. */
     mailOpened: (phone: string, email: string) =>
       `Your e-mail app has opened with your request: just press send. If nothing opened, call ${phone} or write to ${email}.`,
     mailSubject: (name: string) => `Appointment request from ${name}`,

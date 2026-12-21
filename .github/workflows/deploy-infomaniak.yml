@@ -1,0 +1,57 @@
+# Builds the site and uploads it to Infomaniak by FTP on every push to main (or by hand from the Actions tab).
+# Needs three repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
+# The FTP account should be limited to the site's folder; rsdetailing-mail.php (one folder above) is never touched.
+name: Deploy to Infomaniak
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-infomaniak
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      # Also runs postbuild: the sitemap.
+      - run: npm run build
+
+      # The site lives in /sites/new.rsdetailing.ch. If the FTP login opens at the top of the hosting,
+      # upload into that folder; if it opens inside the folder already, upload where it lands.
+      - name: Find the site folder
+        id: dir
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          SITE_DIR: sites/new.rsdetailing.ch
+        run: |
+          if curl -s --ssl-reqd --list-only --max-time 30 -u "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/$SITE_DIR/" >/dev/null; then
+            echo "dir=./$SITE_DIR/" >> "$GITHUB_OUTPUT"; echo "Uploading to $SITE_DIR"
+          else
+            echo "dir=./" >> "$GITHUB_OUTPUT"; echo "Uploading to the FTP login folder"
+          fi
+
+      - name: Upload by FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/rsdetailing/browser/
+          server-dir: ${{ steps.dir.outputs.dir }}
+          # Only changed files are sent; files that no longer exist in the build are removed.
+          exclude: |
+            **/.DS_Store

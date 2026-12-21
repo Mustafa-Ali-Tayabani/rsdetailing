@@ -55,6 +55,29 @@ vercel.json                  Build settings, redirects from the old WordPress an
 - **Crawler files:** `public/robots.txt` allows all crawlers. `sitemap.xml` is generated after every build from the prerendered pages (`scripts/generate-sitemap.mjs`). `public/llms.txt` summarises the business for AI assistants: **update it when prices or hours change**, along with the FAQ in each language's `site.ts`.
 - **Domain:** set once in `SITE_URL` (`site.data.ts`), plus `robots.txt`, `llms.txt` and the sitemap script.
 
+## Hosting on Infomaniak
+
+The build output `dist/rsdetailing/browser/` is a static site plus one PHP file. Upload its whole
+contents (including the hidden `.htaccess`) to the site's root folder on Infomaniak web hosting.
+
+- `.htaccess` (from `public/`) gives Apache the same routing as `vercel.json`: clean URLs, no trailing
+  slashes, HTTPS, the bare domain, the old WordPress redirects and the app's 404 page.
+- `api/contact.php` (from `public/api/`) sends the booking form over SMTP through the
+  info@rsdetailing.ch mailbox (`mail.infomaniak.com`, port 465). The form posts to `/api/contact`.
+
+**Mailbox password.** It is never in this repository. On the server, create `rsdetailing-mail.php`
+one folder *above* the site's root (so it can't be downloaded):
+
+```php
+<?php return ['pass' => 'the info@rsdetailing.ch mailbox password'];
+```
+
+Optional keys: `user`, `host`, `port`, `to`. Without this file the form still works: it opens the
+visitor's e-mail app instead.
+
+On Vercel the same `/api/contact` is served by `api/contact.mjs`, which reads the `SMTP_PASS`
+environment variable instead.
+
 ## Notes
 
 - **Animations:** components build their scroll animations with `MotionService.context()` and revert them when destroyed, so nothing leaks between pages.

@@ -77,7 +77,10 @@ export class ContactSection {
     email: ['', [Validators.required, Validators.pattern(/^\S+@\S+\.\S+$/)]],
     phone: [''],
     message: [''],
+    /** Honeypot: hidden from people, filled in by bots. */
+    website: [''],
   });
+  protected readonly sending = signal(false);
 
   private readonly date = signal('');
   protected readonly weekend = computed(() => {
@@ -196,7 +199,8 @@ export class ContactSection {
     requestAnimationFrame(() => group.querySelector<HTMLElement>('[aria-checked="true"]')?.focus());
   }
 
-  protected submit(): void {
+  protected async submit(): Promise<void> {
+    if (this.sending()) return;
     const { name, email } = this.form.controls;
     if (this.step() < this.lastStep) {
       this.goTo(this.step() + 1);
@@ -229,10 +233,33 @@ export class ContactSection {
       v.phone && `${cs.phone}: ${v.phone}`,
       v.message && `\n${v.message}`,
     ].filter((l): l is string => typeof l === 'string');
-    const href =
-      `mailto:${CONTACT.email}?subject=${encodeURIComponent(cs.mailSubject(v.name.trim()))}` +
-      `&body=${encodeURIComponent(lines.join('\n'))}`;
-    location.href = href;
-    this.status.set(cs.mailOpened(CONTACT.phone, CONTACT.email));
+    const subject = cs.mailSubject(v.name.trim());
+    const text = lines.join('\n');
+
+    // Sent from the site through the workshop's mailbox; if that is not possible, the visitor's e-mail app.
+    this.sending.set(true);
+    this.status.set(cs.sending);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: v.name, email: v.email, subject, text, website: v.website }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      this.status.set(cs.sent);
+      this.form.reset();
+      this.category.set(null);
+      this.packageIndex.set(null);
+      this.serviceIds.set(new Set());
+      this.slot.set(0);
+      this.step.set(0);
+    } catch {
+      location.href =
+        `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(text)}`;
+      this.status.set(cs.mailOpened(CONTACT.phone, CONTACT.email));
+    } finally {
+      this.sending.set(false);
+    }
   }
 }

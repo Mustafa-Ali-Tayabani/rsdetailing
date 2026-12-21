@@ -365,6 +365,8 @@ export const SITE_FR: SiteText = {
       'Selon notre liste de prix. Nous confirmons le prix par un devis après avoir vu votre véhicule.',
     send: 'Envoyer la demande',
     invalid: 'Indiquez votre nom et un e-mail valide pour que nous puissions vous répondre.',
+    sending: 'Envoi de votre demande…',
+    sent: 'Merci\u00a0! Votre demande a bien été envoyée. Nous vous répondons rapidement, en général sous un jour ouvrable.',
     mailOpened: (phone: string, email: string) =>
       `Votre messagerie s’est ouverte avec votre demande : il ne reste qu’à envoyer. Rien ne s’est ouvert ? Appelez le ${phone} ou écrivez à ${email}.`,
     mailSubject: (name: string) => `Demande de rendez-vous de ${name}`,

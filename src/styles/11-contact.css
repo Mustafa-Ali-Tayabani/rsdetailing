@@ -251,6 +251,17 @@ form .btn {
   content: '✓ ';
   color: var(--red);
 }
+.bk-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.bk-nav .btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
 .bk-nav {
   display: flex;
   gap: 10px;

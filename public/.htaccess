@@ -1,0 +1,74 @@
+# Apache rules for Infomaniak web hosting: the same routing vercel.json gives on Vercel.
+# Copied into the build output root by the Angular build (from public/).
+
+Options -MultiViews -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /index.csr.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # HTTPS and the bare domain.
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # Hidden files (.htaccess, .git…) are never served.
+  RewriteRule (^|/)\. - [F,L]
+
+  # Old WordPress addresses (with or without the trailing slash) → new pages.
+  RewriteRule ^service/(polissage|ceramique|detailing|lustrage|garnissage|detailing-moto|carrosserie)/?$ /$1 [R=301,L]
+  RewriteRule ^en/service/polissage/?$ /en/polishing [R=301,L]
+  RewriteRule ^en/service/ceramique/?$ /en/ceramic [R=301,L]
+  RewriteRule ^en/service/detailing/?$ /en/detailing [R=301,L]
+  RewriteRule ^en/service/lustrage/?$ /en/lustrage [R=301,L]
+  RewriteRule ^en/service/garnissage/?$ /en/upholstery [R=301,L]
+  RewriteRule ^en/service/detailing-moto/?$ /en/motorcycle [R=301,L]
+  RewriteRule ^en/service/carrosserie/?$ /en/body [R=301,L]
+  RewriteRule ^(blog|category|service)(/.*)?$ / [R=301,L]
+  RewriteRule ^en/(blog|category|service)(/.*)?$ /en [R=301,L]
+  RewriteRule ^lets-revamp-your-car-at-our-shop-service-try-something-new.*$ / [R=301,L]
+  # Old static pages.
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^contact\.html$ /contact [R=301,L]
+  RewriteRule ^(polishing|ceramic|detailing|lustrage|upholstery|motorcycle|body)\.html$ /en/$1 [R=301,L]
+  RewriteRule ^(polishing|ceramic|upholstery|motorcycle|body)/?$ /en/$1 [R=301,L]
+
+  # No trailing slashes: /contact/ → /contact.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # The booking form posts here.
+  RewriteRule ^api/contact$ api/contact.php [L]
+
+  # Real files as they are; prerendered pages from their folder; anything else → the app (its 404 page).
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*)$ $1/index.html [L]
+  RewriteRule ^ index.csr.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Hashed bundles never change; media changes rarely.
+  <FilesMatch "-[A-Z0-9]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|avif|svg|mp4|webm|woff2?)$">
+    Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain
+</IfModule>

@@ -31,8 +31,7 @@
         <div class="bk-sum-h">{{ cs.summary }}</div>
         @for (r of summary(); track r.label) {
           <div class="bk-sum-r">
-            <span>{{ r.label }}</span
-            ><b>{{ r.value }}</b>
+            <span>{{ r.label }}</span><b>{{ r.value }}</b>
           </div>
         } @empty {
           <p class="bk-sum-empty">{{ cs.summaryEmpty }}</p>
@@ -217,6 +216,15 @@
         }
       }
 
+      <!-- Honeypot for bots: off-screen, skipped by keyboard and screen readers. -->
+      <input
+        class="bk-hp"
+        formControlName="website"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+
       <div class="bk-nav">
         @if (step() > 0) {
           <button type="button" class="btn line" (click)="goTo(step() - 1)">
@@ -228,7 +236,12 @@
             <span>{{ cs.next }}</span>
           </button>
         } @else {
-          <button type="submit" class="btn red" [attr.data-cursor]="t.cursor.send">
+          <button
+            type="submit"
+            class="btn red"
+            [disabled]="sending()"
+            [attr.data-cursor]="t.cursor.send"
+          >
             <span>{{ cs.send }}</span>
           </button>
         }
