@@ -42,13 +42,62 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           SITE_DIR: sites/new.rsdetailing.ch
         run: |
-          if curl -s --ssl-reqd --list-only --max-time 30 -u "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/$SITE_DIR/" >/dev/null; then
-            echo "dir=./$SITE_DIR/" >> "$GITHUB_OUTPUT"; echo "Uploading to $SITE_DIR"
-          else
-            echo "dir=./" >> "$GITHUB_OUTPUT"; echo "Uploading to the FTP login folder"
-          fi
+          # curl exit 0: the folder exists from the login; 9/19/78: it does not (login is inside it).
+          # Anything else is a connection problem: retry, then stop rather than guess.
+          for try in 1 2 3; do
+            code=0
+            curl -s --ssl-reqd --list-only --max-time 40 -u "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/$SITE_DIR/" >/dev/null || code=$?
+            case $code in
+              0) echo "dir=./$SITE_DIR/" >> "$GITHUB_OUTPUT"; echo "Uploading to $SITE_DIR"; exit 0 ;;
+              9|19|78) echo "dir=./" >> "$GITHUB_OUTPUT"; echo "Uploading to the FTP login folder"; exit 0 ;;
+              *) echo "FTP connection failed (curl $code), attempt $try"; sleep 45 ;;
+            esac
+          done
+          exit 1
 
-      - name: Upload by FTP
+      # Infomaniak sometimes refuses GitHub's machines (their addresses change every run), so try three times.
+      - name: Upload by FTP (attempt 1)
+        id: up1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/rsdetailing/browser/
+          server-dir: ${{ steps.dir.outputs.dir }}
+          # Only changed files are sent; files that no longer exist in the build are removed.
+          exclude: |
+            **/.DS_Store
+
+      - name: Wait before retrying
+        if: steps.up1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload by FTP (attempt 2)
+        id: up2
+        if: steps.up1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/rsdetailing/browser/
+          server-dir: ${{ steps.dir.outputs.dir }}
+          # Only changed files are sent; files that no longer exist in the build are removed.
+          exclude: |
+            **/.DS_Store
+
+      - name: Wait before retrying
+        if: steps.up1.outcome == 'failure' && steps.up2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload by FTP (attempt 3)
+        id: up3
+        if: steps.up1.outcome == 'failure' && steps.up2.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
