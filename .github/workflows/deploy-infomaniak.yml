@@ -28,6 +28,10 @@ jobs:
       # Also runs postbuild: the sitemap.
       - run: npm run build
 
+      # Infomaniak's Apache adds a slash to folder addresses (/contact → /contact/), so pages become files.
+      - name: Flatten pages for Apache
+        run: node scripts/flatten-for-apache.mjs dist/rsdetailing/browser
+
       # The site lives in /sites/new.rsdetailing.ch. If the FTP login opens at the top of the hosting,
       # upload into that folder; if it opens inside the folder already, upload where it lands.
       - name: Find the site folder

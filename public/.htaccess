@@ -35,13 +35,29 @@ ErrorDocument 404 /index.csr.html
   # Old static pages.
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
   RewriteRule ^index\.html$ / [R=301,L]
+  # Only for addresses typed by the visitor: pages are served from .html files internally.
+  RewriteCond %{THE_REQUEST} \s/contact\.html[\s?]
   RewriteRule ^contact\.html$ /contact [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/[a-z]+\.html[\s?]
   RewriteRule ^(polishing|ceramic|detailing|lustrage|upholstery|motorcycle|body)\.html$ /en/$1 [R=301,L]
+  # Any other page typed with .html → the clean address.
+  RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?]
+  RewriteCond %1 !^index(\.csr)?$
+  RewriteRule ^ /%1 [R=301,L]
   RewriteRule ^(polishing|ceramic|upholstery|motorcycle|body)/?$ /en/$1 [R=301,L]
 
+  # Infomaniak adds a slash to any folder address before these rules run, so the upload turns each page
+  # into a file (scripts/flatten-for-apache.mjs: contact/index.html → contact.html). A folder that is
+  # also a page (/en → /en/) is served from its file rather than redirected back.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+)/$ $1.html [L]
   # No trailing slashes: /contact/ → /contact.
   RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(.+)/$ /$1 [R=301,L]
+  # /contact → contact.html
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
 
   # The booking form posts here.
   RewriteRule ^api/contact$ api/contact.php [L]
