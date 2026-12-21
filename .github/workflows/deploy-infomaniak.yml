@@ -16,14 +16,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      # npm install, as on Vercel: the lock file is made on macOS and lacks some Linux-only optional packages.
+      - run: npm install --no-audit --no-fund
       # Also runs postbuild: the sitemap.
       - run: npm run build
 
